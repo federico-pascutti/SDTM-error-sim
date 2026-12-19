@@ -120,7 +120,7 @@ The guidance gives 5 to 10 days for the second-generation antihistamines; the pr
 
 ## 9. SDTM domains in scope
 
-DM, IE, MH, AE, CM, EX, VS, QS, DS, TS. EX has one run-in record (placebo) and one record per double-blind
+DM, IE, MH, AE, CM, EX, DA, VS, QS, DS, TS. DA holds the tablet counts. EX has one run-in record (placebo) and one record per double-blind
 interval between visits. Other trial design domains (TA, TE, TV, TI, SE, SV) are out of scope.
 
 ## 10. Simplifications compared with the FDA AR guidance
