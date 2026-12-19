@@ -8,11 +8,13 @@
 #      collection periods, disposition) gets a rule.
 #   5. The SCDM check types (missing values, missing pages, range, duplicates, logical inconsistencies in one form,
 #      inconsistencies across forms, protocol violations) are each covered where the CRF allows it.
-#      External data checks do not apply: the study has no external data (no labs, no ECG).
+#      External data: the study has no labs or ECG. The randomization list (IxRS) is external, but reconciling it
+#      with the EDC is out of scope (protocol section 10), so no external data check is defined.
 #
 # Fields of each rule:
 #   id             EC = edit check (action query), RL = review listing (action listing, layer 3)
-#   form, field    form and CDASH field from study/crf_spec.csv ("*" = several fields, listed in condition)
+#   form, field    form and CDASH field from study/crf_spec.csv ("*" = several fields, listed in condition).
+#                  Review listings (RL) run on the SDTM datasets in output/seeded/ and name SDTM domains and variables.
 #   scdm_type      check type in SCDM 2023
 #   kahn_category  conformance, completeness or plausibility (Kahn et al. 2016)
 #   condition      when the rule fires, in words precise enough to program
@@ -196,11 +198,13 @@ rules:
     field: "*DAT"
     scdm_type: range checks
     kahn_category: plausibility
-    condition: A complete visit, dosing or disposition date is outside the study period (01-MAR-2025 to 31-AUG-2025).
+    condition: >-
+      A complete visit, dosing or disposition date is outside the period of the subject's site: site 103
+      01-MAR-2025 to 31-MAY-2025; sites 101 and 102 01-SEP-2025 to 31-DEC-2025.
     action: query
     query_text_es: "La fecha del campo {FIELD} es {VALUE}. Por favor confirme o corrija."
     query_text_en: "The date in field {FIELD} is {VALUE}. Please confirm or correct."
-    source: PROTOCOL §1 (study period); SCDM 2023 (range checks)
+    source: PROTOCOL §1 (study period per site); SCDM 2023 (range checks)
 
   - id: EC031
     form: AE, MH, CM, EX
@@ -218,7 +222,9 @@ rules:
     field: AESTDAT
     scdm_type: protocol violations
     kahn_category: plausibility
-    condition: The AE start date is before the informed consent date (DS, INFORMED CONSENT OBTAINED).
+    condition: >-
+      The AE start date is before the informed consent date (DS, INFORMED CONSENT OBTAINED). Compared only when
+      the AE start date is complete.
     action: query
     query_text_es: "El evento \"{AETERM}\" tiene fecha de inicio {AESTDAT}, anterior a la fecha de consentimiento ({ICDAT}). Por favor confirme o corrija."
     query_text_en: "Event \"{AETERM}\" has start date {AESTDAT}, before the informed consent date ({ICDAT}). Please confirm or correct."
@@ -229,7 +235,7 @@ rules:
     field: MHSTDAT
     scdm_type: inconsistencies across CRF pages or modules
     kahn_category: plausibility
-    condition: The medical history start date is after the informed consent date.
+    condition: The medical history start date is after the informed consent date. Compared only when the start date is complete.
     action: query
     query_text_es: "El antecedente \"{MHTERM}\" tiene fecha de inicio {MHSTDAT}, posterior a la fecha de consentimiento ({ICDAT}). Por favor confirme o corrija."
     query_text_en: "Medical history \"{MHTERM}\" has start date {MHSTDAT}, after the informed consent date ({ICDAT}). Please confirm or correct."
@@ -427,19 +433,19 @@ rules:
 
   # ---------------------------------------------------------------- review listings (layer 3, never queries)
   - id: RL001
-    form: VS
-    field: VSORRES
+    form: VS (SDTM)
+    field: VSSTRESN
     scdm_type: range checks
     kahn_category: plausibility
-    condition: SYSBP >= 180 or DIABP >= 120 or SYSBP < 90 or DIABP < 60 (reference/thresholds.md section B).
+    condition: VSTESTCD SYSBP with VSSTRESN >= 180 or < 90, or DIABP with VSSTRESN >= 120 or < 60 (reference/thresholds.md section B).
     action: listing
     query_text_es: null
     query_text_en: null
     source: THRESHOLDS §B (FDA ST&F IG v2.0, Tables 36-38)
 
   - id: RL002
-    form: CM
-    field: CMTRT
+    form: CM (SDTM)
+    field: CMTRT, CMSTDTC, CMENDTC
     scdm_type: protocol violations
     kahn_category: plausibility
     condition: >-
@@ -451,18 +457,20 @@ rules:
     source: PROTOCOL §6 (prohibited medications); CRF (CMTRT not coded)
 
   - id: RL003
-    form: AE
-    field: AETERM
+    form: AE (SDTM)
+    field: AETERM, AEDECOD
     scdm_type: logical inconsistencies across single CRF
     kahn_category: plausibility
-    condition: Every AE verbatim term, with severity, seriousness and relationship, for medical and coding review.
+    condition: >-
+      Every AE record with its verbatim term (AETERM) next to its coded term (AEDECOD), plus severity, seriousness
+      and relationship, for medical and coding review.
     action: listing
     query_text_es: null
     query_text_en: null
     source: PROTOCOL §7
 
   - id: RL004
-    form: AE, MH
+    form: AE, MH (SDTM)
     field: AETERM, MHTERM
     scdm_type: inconsistencies across CRF pages or modules
     kahn_category: plausibility
