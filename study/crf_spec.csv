@@ -14,7 +14,7 @@ IE,IEDAT,Date of eligibility assessment,date,DD-MMM-YYYY,Y,,V1; V2,
 IE,IEYN,Did the subject meet all eligibility criteria?,choice,,Y,Y; N,V1; V2,If N: one row per criterion not met
 IE,IECAT,Criterion category,choice,,conditional,INCLUSION; EXCLUSION,V1; V2,Required when IEYN = N
 IE,IETESTCD,Criterion not met,choice,,conditional,I1; I2; I3; I4; I5; I6; E1; E2; E3; E4,V1; V2,Required when IEYN = N; criteria in protocol_summary.md section 4
-MH,MHTERM,Medical history term,text,200,Y,,V1,Free text in Spanish; one row per condition
+MH,MHTERM,Medical history term,text,200,Y,,V1,Free text in Spanish; one row per condition; not coded
 MH,MHSTDAT,Start date,date,DD-MMM-YYYY (partial allowed: UN-MMM-YYYY or UN-UNK-YYYY),Y,,V1,
 MH,MHONGO,Ongoing?,choice,,Y,Y; N,V1,
 MH,MHENDAT,End date,date,DD-MMM-YYYY (partial allowed),conditional,,V1,Required when MHONGO = N
@@ -22,7 +22,7 @@ VS,VSDAT,Date of measurement,date,DD-MMM-YYYY,Y,,V1; V2; V3; V4; ET,
 VS,VSTESTCD,Vital sign,choice,,Y,SYSBP; DIABP; PULSE; TEMP; HEIGHT; WEIGHT,V1; V2; V3; V4; ET,HEIGHT and WEIGHT at V1 only; one row per test
 VS,VSORRES,Result,number,,Y,,V1; V2; V3; V4; ET,
 VS,VSORRESU,Unit,choice,,Y,mmHg; beats/min; C; cm; kg,V1; V2; V3; V4; ET,CT codelists VSRESU and UNIT
-VS,VSPOS,Position,choice,,Y,SITTING,V1; V2; V3; V4; ET,Protocol: all vital signs sitting
+VS,VSPOS,Position,choice,,conditional,SITTING,V1; V2; V3; V4; ET,Required for SYSBP; DIABP and PULSE (sitting). Blank for TEMP; HEIGHT and WEIGHT
 QS,QSDAT,Date of assessment,date,DD-MMM-YYYY,Y,,V1; V2; V3; V4; ET,
 QS,QSTESTCD,TNSS item,choice,,Y,TNSS01; TNSS02; TNSS03; TNSS04,V1; V2; V3; V4; ET,01 rhinorrhea; 02 nasal congestion; 03 nasal itching; 04 sneezing. Sponsor codes: check in Phase 3 whether CDISC CT has TNSS terminology
 QS,QSORRES,Score,choice,,Y,0; 1; 2; 3,V1; V2; V3; V4; ET,0 absent; 1 mild; 2 moderate; 3 severe. The total (0-12) is derived in SDTM
@@ -30,7 +30,7 @@ DA,DADAT,Date of dispensing or return,date,DD-MMM-YYYY,Y,,V1; V2; V3; V4; ET,
 DA,DATESTCD,Count,choice,,Y,DISPAMT; RETAMT,V1; V2; V3; V4; ET,Tablets dispensed (V1-V3) and returned (V2-V4 and ET)
 DA,DAORRES,Number of tablets,number,integer,Y,,V1; V2; V3; V4; ET,Compliance = (dispensed - returned) / expected days
 DA,DAORRESU,Unit,choice,,Y,TABLET,V1; V2; V3; V4; ET,
-DA,DAREFID,Bottle number,text,,Y,,V1; V2; V3; V4; ET,Blinded bottle number from the randomization list
+DA,DAREFID,Bottle number,text,,Y,,V1; V2; V3; V4; ET,Bottle number printed on the label; the randomization list (IxRS; external) links it to the arm
 EX,EXSTDAT,First dose of the interval,date,DD-MMM-YYYY,Y,,V2; V3; V4; ET,One row per interval: run-in (V1 to V2) and each double-blind interval
 EX,EXENDAT,Last dose of the interval,date,DD-MMM-YYYY,Y,,V2; V3; V4; ET,
 EX,EXDOSE,Dose per administration,number,,Y,1,V2; V3; V4; ET,
@@ -55,9 +55,9 @@ AE,AEOUT,Outcome,choice,,Y,RECOVERED/RESOLVED; RECOVERING/RESOLVING; NOT RECOVER
 CM,CMTRT,Medication name,text,200,Y,,log,Free text in Spanish; not coded (no WHODrug)
 CM,CMINDC,Indication,text,200,Y,,log,Free text in Spanish
 CM,CMDSTXT,Dose per administration,text,,Y,,log,
-CM,CMDOSU,Dose unit,choice,,Y,mg; mL; PUFF; SPRAY; TABLET; CAPSULE,log,CT codelist UNIT
+CM,CMDOSU,Dose unit,choice,,Y,mg; mL; PUFF; TABLET; CAPSULE,log,CT codelist UNIT
 CM,CMDOSFRQ,Frequency,choice,,Y,QD; BID; TID; QID; PRN; ONCE,log,CT codelist FREQ
-CM,CMROUTE,Route,choice,,Y,ORAL; NASAL; TOPICAL; INHALATION; INTRAVENOUS; INTRAMUSCULAR; SUBCUTANEOUS,log,CT codelist ROUTE
+CM,CMROUTE,Route,choice,,Y,ORAL; NASAL; TOPICAL; RESPIRATORY (INHALATION); INTRAVENOUS; INTRAMUSCULAR; SUBCUTANEOUS,log,CT codelist ROUTE
 CM,CMSTDAT,Start date,date,DD-MMM-YYYY (partial allowed),Y,,log,
 CM,CMONGO,Ongoing?,choice,,Y,Y; N,log,
 CM,CMENDAT,End date,date,DD-MMM-YYYY (partial allowed),conditional,,log,Required when CMONGO = N
