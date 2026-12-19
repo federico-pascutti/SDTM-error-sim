@@ -1,0 +1,19 @@
+# Python
+.venv/
+__pycache__/
+*.pyc
+.pytest_cache/
+
+# Secrets
+.env
+
+# External tools and downloaded files (not redistributed)
+tools/core/
+reference/*
+!reference/ct_version.txt
+!reference/thresholds.md
+meddra/
+
+# Generated data and outputs (rebuilt with make)
+data/
+output/

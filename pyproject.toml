@@ -1,0 +1,17 @@
+[project]
+name = "sdtm-error-sim"
+version = "0.1.0"
+description = "Simulated clinical trial data: which validation layer catches each seeded error"
+readme = "README.md"
+authors = [
+    { name = "Federico Pascutti", email = "28660492+federico-pascutti@users.noreply.github.com" }
+]
+requires-python = ">=3.12"
+dependencies = []
+
+[project.scripts]
+sdtm-error-sim = "sdtm_error_sim:main"
+
+[build-system]
+requires = ["uv_build>=0.14.0,<0.15.0"]
+build-backend = "uv_build"
