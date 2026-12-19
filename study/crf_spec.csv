@@ -1,7 +1,11 @@
 form,field,label,type,format,required,allowed_values,visits,note
-DM,STUDYID,Study identifier,text,,Y,FICT-RHI-201,V1,Pre-filled by the EDC
-DM,SITEID,Site identifier,text,,Y,101; 102; 103,V1,Pre-filled by the EDC
-DM,SUBJID,Subject identifier within site,text,3 digits,Y,001-999,V1,Assigned at screening
+ALL,STUDYID,Study identifier,text,,Y,FICT-RHI-201,all,Key on every form; pre-filled by the EDC
+ALL,SITEID,Site identifier,text,,Y,101; 102; 103,all,Key on every form; pre-filled by the EDC
+ALL,SUBJID,Subject identifier within site,text,3 digits,Y,001-022,all,Key on every form; screening number (protocol section 11)
+IE; VS; QS; DA; EX; DS,VISIT,Visit,choice,,Y,V1; V2; V3; V4; ET,all,Key on visit forms
+AE,AESPID,AE line number,text,,Y,1-n per subject,log,Key on log forms (CDASH sponsor-defined identifier)
+CM,CMSPID,CM line number,text,,Y,1-n per subject,log,Key on log forms (CDASH sponsor-defined identifier)
+MH,MHSPID,MH line number,text,,Y,1-n per subject,V1,Key on log forms (CDASH sponsor-defined identifier)
 DM,BRTHDAT,Date of birth,date,DD-MMM-YYYY,Y,,V1,AGE is derived in SDTM from BRTHDAT and the consent date
 DM,SEX,Sex,choice,,Y,M; F,V1,CT codelist SEX
 DM,ETHNIC,Ethnicity,choice,,Y,HISPANIC OR LATINO; NOT HISPANIC OR LATINO; NOT REPORTED; UNKNOWN,V1,CT codelist ETHNIC (FDA categories)

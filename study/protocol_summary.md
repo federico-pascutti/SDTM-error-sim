@@ -55,6 +55,9 @@
 
 Vital signs: systolic and diastolic blood pressure and pulse (sitting), temperature. Height and weight (standing) at V1 only.
 
+Bottles: the run-in placebo bottle holds 14 tablets; each double-blind bottle (dispensed at V2 and V3) holds 28 tablets.
+Both cover the longest possible interval between visits with spare tablets, and every bottle is returned at the next visit.
+
 Randomization list: produced by the sponsor's interactive response system (IxRS), outside the EDC. It holds each
 randomized subject's arm and the bottle numbers assigned to that subject. It is the only source of the treatment
 arm, because the study is blinded and the CRF does not record the treatment.
