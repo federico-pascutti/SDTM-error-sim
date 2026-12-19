@@ -1,0 +1,473 @@
+# Data Validation Plan (DVP) for FICT-RHI-201
+#
+# How the rules were chosen: every rule comes from a fixed checklist, not from the list of seeded defects.
+#   1. Every field with required = Y or conditional in study/crf_spec.csv gets a completeness rule.
+#   2. Every field with a format, unit or list of allowed values gets a conformance rule.
+#   3. Every numeric limit in reference/thresholds.md gets a rule.
+#   4. Every rule in study/protocol_summary.md that the data can show (windows, eligibility,
+#      collection periods, disposition) gets a rule.
+#   5. The SCDM check types (missing values, missing pages, range, duplicates, logical inconsistencies in one form,
+#      inconsistencies across forms, protocol violations) are each covered where the CRF allows it.
+#      External data checks do not apply: the study has no external data (no labs, no ECG).
+#
+# Fields of each rule:
+#   id             EC = edit check (action query), RL = review listing (action listing, layer 3)
+#   form, field    form and CDASH field from study/crf_spec.csv ("*" = several fields, listed in condition)
+#   scdm_type      check type in SCDM 2023
+#   kahn_category  conformance, completeness or plausibility (Kahn et al. 2016)
+#   condition      when the rule fires, in words precise enough to program
+#   action         query (sent to the site) or listing (for human review, never a query)
+#   query_text_es / query_text_en
+#                  shown to the site with study, site, subject, form and visit. They name the field and the value,
+#                  never state the expected range and never suggest an answer (SCDM 2023).
+#   source         where the rule comes from
+#
+# Sources
+#   SCDM 2023:  Edit Check Design Principles. J Soc Clin Data Manag. 2023;1(1):18. doi:10.47912/jscdm.338
+#   KAHN 2016:  Kahn MG et al. A harmonized data quality assessment terminology and framework.
+#               eGEMs. 2016;4(1):1244. doi:10.13063/2327-9214.1244
+#   PROTOCOL:   study/protocol_summary.md (section number given)
+#   CRF:        study/crf_spec.csv
+#   THRESHOLDS: reference/thresholds.md (section letter given)
+#   ICH E2A:    Clinical Safety Data Management: Definitions and Standards for Expedited Reporting
+#               (definition of a serious adverse event)
+#
+# Changes after Phase 1 only through study/amendments.md, approved by the user.
+
+rules:
+
+  # ---------------------------------------------------------------- completeness
+  - id: EC001
+    form: "*"
+    field: "*"
+    scdm_type: missing values
+    kahn_category: completeness
+    condition: A field with required = Y in study/crf_spec.csv is blank on a record that exists.
+    action: query
+    query_text_es: "El campo {FIELD} está vacío. Por favor complete el dato o indique si no está disponible."
+    query_text_en: "Field {FIELD} is blank. Please enter the value or state that it is not available."
+    source: CRF (required = Y); SCDM 2023 (missing values)
+
+  - id: EC002
+    form: AE
+    field: AESDTH, AESLIFE, AESHOSP, AESDISAB, AESCONG, AESMIE
+    scdm_type: missing values
+    kahn_category: completeness
+    condition: AESER = Y and any of the six seriousness criteria is blank.
+    action: query
+    query_text_es: "El evento \"{AETERM}\" está marcado como serio (AESER = Y) y el campo {FIELD} está vacío. Por favor complete el dato."
+    query_text_en: "Event \"{AETERM}\" is marked serious (AESER = Y) and field {FIELD} is blank. Please enter the value."
+    source: CRF (conditional); PROTOCOL §7; SCDM 2023 (missing values)
+
+  - id: EC003
+    form: AE, MH, CM
+    field: AEENDAT, MHENDAT, CMENDAT
+    scdm_type: missing values
+    kahn_category: completeness
+    condition: The ongoing field (AEONGO, MHONGO, CMONGO) = N and the end date is blank.
+    action: query
+    query_text_es: "El registro \"{TERM}\" está marcado como no continúa ({ONGO_FIELD} = N) y la fecha de fin está vacía. Por favor complete la fecha o corrija el campo {ONGO_FIELD}."
+    query_text_en: "Record \"{TERM}\" is marked not ongoing ({ONGO_FIELD} = N) and the end date is blank. Please enter the date or correct {ONGO_FIELD}."
+    source: CRF (conditional); SCDM 2023 (missing values)
+
+  - id: EC004
+    form: IE
+    field: IETESTCD
+    scdm_type: missing values
+    kahn_category: completeness
+    condition: IEYN = N and no IETESTCD row is recorded for that assessment.
+    action: query
+    query_text_es: "Se indicó que el paciente no cumple los criterios de elegibilidad (IEYN = N) y no se registró el criterio no cumplido. Por favor complete el criterio."
+    query_text_en: "The subject is recorded as not meeting eligibility (IEYN = N) and no criterion is recorded. Please enter the criterion not met."
+    source: CRF (conditional); SCDM 2023 (missing values)
+
+  - id: EC005
+    form: VS, QS, DA
+    field: "*"
+    scdm_type: missing CRF pages
+    kahn_category: completeness
+    condition: >-
+      A randomized subject has no VS, QS or DA record for a scheduled visit (V2, V3, V4) and has no DS record of early
+      termination before that visit's window ends.
+    action: query
+    query_text_es: "No hay datos del formulario {FORM} para la visita {VISIT}. Por favor cargue el formulario o indique si la visita no se realizó."
+    query_text_en: "No {FORM} data are recorded for visit {VISIT}. Please enter the form or state that the visit did not take place."
+    source: PROTOCOL §3 (schedule of assessments); SCDM 2023 (missing CRF pages)
+
+  - id: EC006
+    form: DS
+    field: DSDECOD
+    scdm_type: missing CRF pages
+    kahn_category: completeness
+    condition: >-
+      A subject has no INFORMED CONSENT OBTAINED record; or a randomized subject has no end-of-study record
+      (COMPLETED, ADVERSE EVENT or WITHDRAWAL BY SUBJECT) after the V4 window ends.
+    action: query
+    query_text_es: "Falta el registro de disposición {DSDECOD_EXPECTED}. Por favor cargue el registro."
+    query_text_en: "The disposition record {DSDECOD_EXPECTED} is missing. Please enter the record."
+    source: PROTOCOL §8; SCDM 2023 (missing CRF pages)
+
+  # ---------------------------------------------------------------- conformance
+  - id: EC010
+    form: "*"
+    field: "*"
+    scdm_type: range checks
+    kahn_category: conformance
+    condition: A field of type choice in study/crf_spec.csv holds a value that is not in its allowed_values.
+    action: query
+    query_text_es: "El campo {FIELD} tiene el valor \"{VALUE}\", que no es una opción válida. Por favor corrija el dato."
+    query_text_en: "Field {FIELD} has the value \"{VALUE}\", which is not a valid option. Please correct the value."
+    source: CRF (allowed_values); SCDM 2023 (range checks)
+
+  - id: EC011
+    form: "*"
+    field: "*"
+    scdm_type: range checks
+    kahn_category: conformance
+    condition: >-
+      A field of type date is not a real calendar date in DD-MMM-YYYY format, or is partial where the CRF does not
+      allow partial dates.
+    action: query
+    query_text_es: "La fecha del campo {FIELD} es \"{VALUE}\" y no es una fecha válida. Por favor corrija el dato."
+    query_text_en: "The date in field {FIELD} is \"{VALUE}\" and is not a valid date. Please correct the value."
+    source: CRF (format); SCDM 2023 (range checks)
+
+  - id: EC012
+    form: VS, DA, EX
+    field: VSORRES, DAORRES, EXDOSE
+    scdm_type: range checks
+    kahn_category: conformance
+    condition: A field of type number is not a number; or DAORRES is not a whole number of zero or more.
+    action: query
+    query_text_es: "El campo {FIELD} tiene el valor \"{VALUE}\", que no es un número válido. Por favor corrija el dato."
+    query_text_en: "Field {FIELD} has the value \"{VALUE}\", which is not a valid number. Please correct the value."
+    source: CRF (type); SCDM 2023 (range checks)
+
+  - id: EC013
+    form: VS
+    field: VSORRESU
+    scdm_type: logical inconsistencies across single CRF
+    kahn_category: conformance
+    condition: >-
+      The unit does not match the test: SYSBP and DIABP need mmHg, PULSE needs beats/min, TEMP needs C,
+      HEIGHT needs cm, WEIGHT needs kg.
+    action: query
+    query_text_es: "La unidad registrada para {VSTESTCD} es \"{VSORRESU}\". Por favor confirme o corrija la unidad."
+    query_text_en: "The unit recorded for {VSTESTCD} is \"{VSORRESU}\". Please confirm or correct the unit."
+    source: CRF (VSORRESU); SCDM 2023 (logical inconsistencies across single CRF)
+
+  # ---------------------------------------------------------------- plausibility: values
+  - id: EC020
+    form: VS
+    field: VSORRES
+    scdm_type: range checks
+    kahn_category: plausibility
+    condition: SYSBP, DIABP, PULSE or TEMP is below the low limit or above the high limit in reference/thresholds.md section A.
+    action: query
+    query_text_es: "{VSTESTCD} = {VSORRES} {VSORRESU} en la visita {VISIT}. El valor está fuera de rango. Por favor confirme o corrija."
+    query_text_en: "{VSTESTCD} = {VSORRES} {VSORRESU} at visit {VISIT}. The value is out of range. Please confirm or correct."
+    source: THRESHOLDS §A (FDA ST&F IG v2.0, Table 60); SCDM 2023 (range checks)
+
+  - id: EC021
+    form: VS
+    field: VSORRES
+    scdm_type: logical inconsistencies across single CRF
+    kahn_category: plausibility
+    condition: At the same visit, DIABP is greater than or equal to SYSBP.
+    action: query
+    query_text_es: "En la visita {VISIT} la presión diastólica ({DIABP} mmHg) es igual o mayor que la sistólica ({SYSBP} mmHg). Por favor confirme o corrija."
+    query_text_en: "At visit {VISIT} the diastolic pressure ({DIABP} mmHg) is equal to or higher than the systolic pressure ({SYSBP} mmHg). Please confirm or correct."
+    source: SCDM 2023 (logical inconsistencies across single CRF; supporting values shown)
+
+  - id: EC022
+    form: DA
+    field: DAORRES
+    scdm_type: inconsistencies across CRF pages or modules
+    kahn_category: plausibility
+    condition: For the same bottle (DAREFID), the tablets returned (RETAMT) are more than the tablets dispensed (DISPAMT).
+    action: query
+    query_text_es: "Para el frasco {DAREFID} se registraron {RETAMT} comprimidos devueltos y {DISPAMT} entregados. Por favor confirme o corrija."
+    query_text_en: "For bottle {DAREFID}, {RETAMT} tablets were recorded as returned and {DISPAMT} as dispensed. Please confirm or correct."
+    source: PROTOCOL §3 (tablet count); SCDM 2023 (inconsistencies across CRF pages)
+
+  # ---------------------------------------------------------------- plausibility: dates
+  - id: EC030
+    form: VS, QS, DA, EX, DS, IE
+    field: "*DAT"
+    scdm_type: range checks
+    kahn_category: plausibility
+    condition: A complete visit, dosing or disposition date is outside the study period (01-MAR-2025 to 31-AUG-2025).
+    action: query
+    query_text_es: "La fecha del campo {FIELD} es {VALUE}. Por favor confirme o corrija."
+    query_text_en: "The date in field {FIELD} is {VALUE}. Please confirm or correct."
+    source: PROTOCOL §1 (study period); SCDM 2023 (range checks)
+
+  - id: EC031
+    form: AE, MH, CM, EX
+    field: AEENDAT, MHENDAT, CMENDAT, EXENDAT
+    scdm_type: logical inconsistencies across single CRF
+    kahn_category: plausibility
+    condition: The end date is before the start date of the same record (compared only when both are complete).
+    action: query
+    query_text_es: "La fecha de fin ({END}) es anterior a la fecha de inicio ({START}) en el registro \"{TERM}\". Por favor confirme o corrija."
+    query_text_en: "The end date ({END}) is before the start date ({START}) in record \"{TERM}\". Please confirm or correct."
+    source: SCDM 2023 (logical inconsistencies across single CRF)
+
+  - id: EC032
+    form: AE
+    field: AESTDAT
+    scdm_type: protocol violations
+    kahn_category: plausibility
+    condition: The AE start date is before the informed consent date (DS, INFORMED CONSENT OBTAINED).
+    action: query
+    query_text_es: "El evento \"{AETERM}\" tiene fecha de inicio {AESTDAT}, anterior a la fecha de consentimiento ({ICDAT}). Por favor confirme o corrija."
+    query_text_en: "Event \"{AETERM}\" has start date {AESTDAT}, before the informed consent date ({ICDAT}). Please confirm or correct."
+    source: PROTOCOL §7 (AE collection from consent; earlier conditions are medical history); SCDM 2023 (protocol violations)
+
+  - id: EC033
+    form: MH
+    field: MHSTDAT
+    scdm_type: inconsistencies across CRF pages or modules
+    kahn_category: plausibility
+    condition: The medical history start date is after the informed consent date.
+    action: query
+    query_text_es: "El antecedente \"{MHTERM}\" tiene fecha de inicio {MHSTDAT}, posterior a la fecha de consentimiento ({ICDAT}). Por favor confirme o corrija."
+    query_text_en: "Medical history \"{MHTERM}\" has start date {MHSTDAT}, after the informed consent date ({ICDAT}). Please confirm or correct."
+    source: PROTOCOL §7; SCDM 2023 (inconsistencies across CRF pages)
+
+  - id: EC034
+    form: VS, QS, DA, IE
+    field: "*DAT"
+    scdm_type: protocol violations
+    kahn_category: plausibility
+    condition: >-
+      A visit date is outside its window, counted from Day 1 (first double-blind dose): V1 day -9 to -5,
+      V3 day 12 to 18, V4 day 26 to 32. Not applied to ET.
+    action: query
+    query_text_es: "La visita {VISIT} tiene fecha {VALUE} (día {STUDY_DAY} del estudio). Por favor confirme o corrija la fecha."
+    query_text_en: "Visit {VISIT} has date {VALUE} (study day {STUDY_DAY}). Please confirm or correct the date."
+    source: "PROTOCOL §2 (visit windows); SCDM 2023 (protocol violations: visits outside windows)"
+
+  - id: EC035
+    form: VS, QS, DA, IE
+    field: "*DAT"
+    scdm_type: protocol violations
+    kahn_category: plausibility
+    condition: A V1 procedure date is before the informed consent date.
+    action: query
+    query_text_es: "El formulario {FORM} de la visita V1 tiene fecha {VALUE}, anterior al consentimiento ({ICDAT}). Por favor confirme o corrija."
+    query_text_en: "Form {FORM} at visit V1 is dated {VALUE}, before informed consent ({ICDAT}). Please confirm or correct."
+    source: "PROTOCOL §4 (I1: consent before any study procedure); SCDM 2023 (protocol violations)"
+
+  - id: EC036
+    form: EX
+    field: EXSTDAT
+    scdm_type: inconsistencies across CRF pages or modules
+    kahn_category: plausibility
+    condition: >-
+      The first double-blind EX interval does not start on the V2 date; or two EX intervals of the same subject overlap.
+    action: query
+    query_text_es: "El registro de tratamiento con inicio {EXSTDAT} no coincide con la visita V2 ({V2DAT}) o se superpone con otro registro. Por favor confirme o corrija."
+    query_text_en: "The treatment record starting {EXSTDAT} does not match visit V2 ({V2DAT}) or overlaps another record. Please confirm or correct."
+    source: PROTOCOL §2 (Day 1 = first double-blind dose); SCDM 2023 (inconsistencies across CRF pages)
+
+  # ---------------------------------------------------------------- eligibility
+  - id: EC040
+    form: DM
+    field: BRTHDAT
+    scdm_type: protocol violations
+    kahn_category: plausibility
+    condition: The age at informed consent, computed from BRTHDAT, is below 18 or above 65 and the subject was randomized.
+    action: query
+    query_text_es: "Según la fecha de nacimiento ({BRTHDAT}) el paciente tenía {AGE} años al consentimiento. Por favor confirme o corrija."
+    query_text_en: "Based on the date of birth ({BRTHDAT}) the subject was {AGE} years old at consent. Please confirm or correct."
+    source: "PROTOCOL §4 (I2); SCDM 2023 (protocol violations: eligibility)"
+
+  - id: EC041
+    form: QS
+    field: QSORRES
+    scdm_type: protocol violations
+    kahn_category: plausibility
+    condition: The subject was randomized and, at V1 or at V2, fewer than 3 of the 4 TNSS items are 2 or 3.
+    action: query
+    query_text_es: "En la visita {VISIT} los puntajes TNSS registrados son {SCORES} y el paciente fue aleatorizado. Por favor confirme o corrija los puntajes."
+    query_text_en: "At visit {VISIT} the recorded TNSS scores are {SCORES} and the subject was randomized. Please confirm or correct the scores."
+    source: "PROTOCOL §4 (I5); SCDM 2023 (protocol violations: eligibility)"
+
+  - id: EC042
+    form: DA
+    field: DAORRES
+    scdm_type: protocol violations
+    kahn_category: plausibility
+    condition: >-
+      The subject was randomized and run-in compliance is below 80 %: (tablets dispensed at V1 minus tablets returned
+      at V2) divided by the days from V1 to the day before V2.
+    action: query
+    query_text_es: "El cumplimiento del run-in calculado es {COMPLIANCE} % (entregados {DISPAMT}, devueltos {RETAMT}) y el paciente fue aleatorizado. Por favor confirme o corrija el conteo."
+    query_text_en: "Calculated run-in compliance is {COMPLIANCE} % (dispensed {DISPAMT}, returned {RETAMT}) and the subject was randomized. Please confirm or correct the count."
+    source: "PROTOCOL §4 (I6); SCDM 2023 (protocol violations: eligibility)"
+
+  - id: EC043
+    form: IE, DS
+    field: IEYN, DSDECOD
+    scdm_type: inconsistencies across CRF pages or modules
+    kahn_category: plausibility
+    condition: >-
+      A subject has a RANDOMIZED record and IEYN = N; or has a SCREEN FAILURE record and IEYN = Y at every eligibility
+      assessment.
+    action: query
+    query_text_es: "El registro de elegibilidad (IEYN = {IEYN}) no coincide con la disposición ({DSDECOD}). Por favor confirme o corrija."
+    query_text_en: "The eligibility record (IEYN = {IEYN}) does not match the disposition ({DSDECOD}). Please confirm or correct."
+    source: PROTOCOL §4; SCDM 2023 (inconsistencies across CRF pages)
+
+  - id: EC044
+    form: DS, EX, VS, QS, DA
+    field: "*"
+    scdm_type: inconsistencies across CRF pages or modules
+    kahn_category: plausibility
+    condition: A subject with a SCREEN FAILURE record has double-blind EX records or data at V3 or V4.
+    action: query
+    query_text_es: "El paciente figura como falla de screening y tiene datos de {FORM} en la visita {VISIT}. Por favor confirme o corrija."
+    query_text_en: "The subject is recorded as a screen failure and has {FORM} data at visit {VISIT}. Please confirm or correct."
+    source: PROTOCOL §8; SCDM 2023 (inconsistencies across CRF pages)
+
+  # ---------------------------------------------------------------- adverse events and disposition
+  - id: EC050
+    form: AE
+    field: AESER
+    scdm_type: logical inconsistencies across single CRF
+    kahn_category: plausibility
+    condition: AESER = Y and all six seriousness criteria are N; or AESER = N and any criterion is Y.
+    action: query
+    query_text_es: "El evento \"{AETERM}\" tiene AESER = {AESER} y los criterios de seriedad no coinciden con ese valor. Por favor confirme o corrija."
+    query_text_en: "Event \"{AETERM}\" has AESER = {AESER} and the seriousness criteria do not match that value. Please confirm or correct."
+    source: ICH E2A (definition of serious); PROTOCOL §7; SCDM 2023 (logical inconsistencies across single CRF)
+
+  - id: EC051
+    form: AE
+    field: AEOUT, AESDTH
+    scdm_type: logical inconsistencies across single CRF
+    kahn_category: plausibility
+    condition: AEOUT = FATAL and AESDTH is not Y; or AESDTH = Y and AEOUT is not FATAL.
+    action: query
+    query_text_es: "El evento \"{AETERM}\" tiene desenlace {AEOUT} y AESDTH = {AESDTH}. Por favor confirme o corrija."
+    query_text_en: "Event \"{AETERM}\" has outcome {AEOUT} and AESDTH = {AESDTH}. Please confirm or correct."
+    source: SCDM 2023 (logical inconsistencies across single CRF)
+
+  - id: EC052
+    form: AE
+    field: AEONGO, AEOUT, AEENDAT
+    scdm_type: logical inconsistencies across single CRF
+    kahn_category: plausibility
+    condition: >-
+      AEONGO = Y and AEENDAT is filled; or AEONGO = Y and AEOUT is RECOVERED/RESOLVED or RECOVERED/RESOLVED WITH
+      SEQUELAE.
+    action: query
+    query_text_es: "El evento \"{AETERM}\" figura como continúa (AEONGO = Y) con desenlace {AEOUT} y fecha de fin {AEENDAT}. Por favor confirme o corrija."
+    query_text_en: "Event \"{AETERM}\" is recorded as ongoing (AEONGO = Y) with outcome {AEOUT} and end date {AEENDAT}. Please confirm or correct."
+    source: SCDM 2023 (logical inconsistencies across single CRF)
+
+  - id: EC053
+    form: AE, DS
+    field: AEACN, DSDECOD
+    scdm_type: inconsistencies across CRF pages or modules
+    kahn_category: plausibility
+    condition: >-
+      A subject has an AE with AEACN = DRUG WITHDRAWN and no DS record ADVERSE EVENT; or has a DS record ADVERSE EVENT
+      and no AE with AEACN = DRUG WITHDRAWN.
+    action: query
+    query_text_es: "La acción tomada en eventos adversos (AEACN) y el motivo de discontinuación (DSDECOD = {DSDECOD}) no coinciden. Por favor confirme o corrija."
+    query_text_en: "The action taken in adverse events (AEACN) and the discontinuation reason (DSDECOD = {DSDECOD}) do not match. Please confirm or correct."
+    source: PROTOCOL §8 (discontinuation recorded consistently in AE and DS); SCDM 2023 (inconsistencies across CRF pages)
+
+  # ---------------------------------------------------------------- schedule and duplicates
+  - id: EC060
+    form: VS
+    field: VSTESTCD
+    scdm_type: protocol violations
+    kahn_category: plausibility
+    condition: HEIGHT or WEIGHT is recorded at a visit other than V1.
+    action: query
+    query_text_es: "Se registró {VSTESTCD} en la visita {VISIT}. Por favor confirme o corrija."
+    query_text_en: "{VSTESTCD} was recorded at visit {VISIT}. Please confirm or correct."
+    source: PROTOCOL §3 (height and weight at V1 only); SCDM 2023 (protocol violations)
+
+  - id: EC061
+    form: DM
+    field: SUBJID
+    scdm_type: checks for duplicates
+    kahn_category: plausibility
+    condition: The same SITEID and SUBJID appear on more than one DM record.
+    action: query
+    query_text_es: "El paciente {SITEID}-{SUBJID} tiene más de un registro de datos demográficos. Por favor confirme o corrija."
+    query_text_en: "Subject {SITEID}-{SUBJID} has more than one demographics record. Please confirm or correct."
+    source: SCDM 2023 (checks for duplicates)
+
+  - id: EC062
+    form: VS, QS, DA
+    field: "*"
+    scdm_type: checks for duplicates
+    kahn_category: plausibility
+    condition: The same subject, visit and test code (VSTESTCD, QSTESTCD, DATESTCD with DAREFID) appear more than once.
+    action: query
+    query_text_es: "{TESTCD} figura más de una vez en la visita {VISIT}. Por favor confirme o corrija."
+    query_text_en: "{TESTCD} appears more than once at visit {VISIT}. Please confirm or correct."
+    source: SCDM 2023 (checks for duplicates)
+
+  - id: EC063
+    form: AE
+    field: AETERM, AESTDAT
+    scdm_type: checks for duplicates
+    kahn_category: plausibility
+    condition: The same subject has two AE records with the same AETERM (ignoring case and spaces) and the same AESTDAT.
+    action: query
+    query_text_es: "El evento \"{AETERM}\" con inicio {AESTDAT} figura dos veces. Por favor confirme o corrija."
+    query_text_en: "Event \"{AETERM}\" starting {AESTDAT} appears twice. Please confirm or correct."
+    source: "SCDM 2023 (checks for duplicates: repeated AEs)"
+
+  # ---------------------------------------------------------------- review listings (layer 3, never queries)
+  - id: RL001
+    form: VS
+    field: VSORRES
+    scdm_type: range checks
+    kahn_category: plausibility
+    condition: SYSBP >= 180 or DIABP >= 120 or SYSBP < 90 or DIABP < 60 (reference/thresholds.md section B).
+    action: listing
+    query_text_es: null
+    query_text_en: null
+    source: THRESHOLDS §B (FDA ST&F IG v2.0, Tables 36-38)
+
+  - id: RL002
+    form: CM
+    field: CMTRT
+    scdm_type: protocol violations
+    kahn_category: plausibility
+    condition: >-
+      Every CM record taken at any time from one month before V1 until V4 / ET, for medical review against the
+      prohibited medications and washouts. CM is not coded, so prohibited drugs cannot be found automatically.
+    action: listing
+    query_text_es: null
+    query_text_en: null
+    source: PROTOCOL §6 (prohibited medications); CRF (CMTRT not coded)
+
+  - id: RL003
+    form: AE
+    field: AETERM
+    scdm_type: logical inconsistencies across single CRF
+    kahn_category: plausibility
+    condition: Every AE verbatim term, with severity, seriousness and relationship, for medical and coding review.
+    action: listing
+    query_text_es: null
+    query_text_en: null
+    source: PROTOCOL §7
+
+  - id: RL004
+    form: AE, MH
+    field: AETERM, MHTERM
+    scdm_type: inconsistencies across CRF pages or modules
+    kahn_category: plausibility
+    condition: Medical history terms and AE terms of the same subject side by side, to spot the same condition recorded in both.
+    action: listing
+    query_text_es: null
+    query_text_en: null
+    source: PROTOCOL §7 (conditions before consent are medical history)
