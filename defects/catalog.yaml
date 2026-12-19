@@ -1,0 +1,352 @@
+# Catalog of seeded defects for FICT-RHI-201
+#
+# Written after study/dvp.yaml. Each expected_layer is a hypothesis fixed before any code runs.
+# It is never changed to match results.
+#
+# Fields
+#   id              D01..D29
+#   stage           raw  = error made by the site, injected into data/raw/seeded/ before the edit checks
+#                   sdtm = programming error, injected into output/seeded/ after mapping
+#   domain, variable  where the error lives (CDASH field for raw, SDTM variable for sdtm). When several variables are
+#                   listed, a query or CORE finding on any of them counts as a match.
+#   target          how inject.py picks the record, so the catalog does not depend on generated values:
+#                     subject_type  randomized_completer | discontinued_ae | discontinued_withdrawal
+#                     site          101 | 102 | 103 | any (any = sites in order 101, 102, 103)
+#                     needs         records the subject must have (for example: AE)
+#                     record        which record of that subject
+#                   inject.py takes, in catalog order, the first subject (lowest SUBJID) at that site that matches
+#                   and was not used by an earlier defect, so every defect is on a different subject.
+#                   It writes the resolved USUBJID and record key to output/seeded/injection_log.csv.
+#                   If no subject matches, inject.py stops with an error. It never skips a defect. Before the first
+#                   full run only, the user may move that target to another site, recorded in study/amendments.md.
+#   change          what inject.py writes
+#   description     the error in plain words
+#   expected_layer  1 = edit check query, 2 = CORE finding, 3 = neither (left for human review)
+#   expected_rule   the dvp.yaml rule (layer 1), the kind of CORE check (layer 2) or the review listing (layer 3)
+#   confidence      high or low: how sure we are of expected_layer before running anything
+#
+# A defect is credited to the first layer that detects it. A missing-page defect (D26) matches a query on the
+# same subject, form and visit, because such a query has no field or record.
+
+defects:
+
+  # ------------------------------------------------ raw stage (site errors)
+  - id: D01
+    stage: raw
+    domain: VS
+    variable: VSORRES
+    target: {subject_type: randomized_completer, site: "101", record: "VS, visit V3, VSTESTCD SYSBP"}
+    change: "multiply the value by 10 (an extra zero, e.g. 130 -> 1300)"
+    description: Systolic pressure typed with an extra zero.
+    expected_layer: 1
+    expected_rule: EC020
+    confidence: high
+
+  - id: D02
+    stage: raw
+    domain: AE
+    variable: AEENDAT
+    target: {subject_type: randomized_completer, site: "101", needs: [AE with AEONGO = N], record: "first such AE"}
+    change: "set AEENDAT to AESTDAT minus 5 days"
+    description: Adverse event end date before its start date.
+    expected_layer: 1
+    expected_rule: EC031
+    confidence: high
+
+  - id: D03
+    stage: raw
+    domain: AE
+    variable: AESEV
+    target: {subject_type: randomized_completer, site: "102", needs: [AE], record: "first AE"}
+    change: "blank"
+    description: Adverse event severity left empty.
+    expected_layer: 1
+    expected_rule: EC001
+    confidence: high
+
+  - id: D04
+    stage: raw
+    domain: VS
+    variable: VSDAT
+    target: {subject_type: randomized_completer, site: "102", record: "VS, visit V3, all rows"}
+    change: "set VSDAT to study day 25 (window for V3 is day 12 to 18)"
+    description: Week 2 vital signs dated outside the visit window.
+    expected_layer: 1
+    expected_rule: EC034
+    confidence: high
+
+  - id: D05
+    stage: raw
+    domain: AE
+    variable: AESTDAT
+    target: {subject_type: randomized_completer, site: "103", needs: [MH ongoing at consent with a complete start date], record: "new AE record"}
+    change: "add an AE with the term and start date of that medical history condition (AESEV MILD, AESER N, AEREL NOT RELATED, AEACN NOT APPLICABLE, AEONGO Y, AEOUT NOT RECOVERED/NOT RESOLVED)"
+    description: A condition already present before consent recorded as an adverse event (it belongs only in medical history).
+    expected_layer: 1
+    expected_rule: EC032
+    confidence: high
+
+  - id: D06
+    stage: raw
+    domain: VS
+    variable: VSORRES
+    target: {subject_type: randomized_completer, site: "103", record: "VS, visit V1, VSTESTCD WEIGHT"}
+    change: "divide the value by 10 (misplaced decimal, e.g. 72 -> 7.2)"
+    description: Adult weight of about 7 kg.
+    expected_layer: 3
+    expected_rule: none (no published weight limit, so dvp.yaml has no weight range rule)
+    confidence: high
+
+  - id: D07
+    stage: raw
+    domain: VS
+    variable: VSTESTCD
+    target: {subject_type: randomized_completer, site: "101", record: "VS, visit V4, VSTESTCD PULSE"}
+    change: "duplicate the row with the same date and a value 4 beats/min higher"
+    description: The same measurement entered twice at one visit.
+    expected_layer: 1
+    expected_rule: EC062
+    confidence: high
+
+  - id: D08
+    stage: raw
+    domain: EX
+    variable: EXENDAT
+    target: {subject_type: discontinued_ae, site: "102", record: "last EX interval"}
+    change: "set EXENDAT to the DS discontinuation date plus 5 days"
+    description: Study drug recorded after the subject stopped treatment.
+    expected_layer: 3
+    expected_rule: none in dvp.yaml; not known whether CORE has a rule on exposure after end of treatment
+    confidence: low
+
+  - id: D19
+    stage: raw
+    domain: CM
+    variable: CMTRT
+    target: {subject_type: randomized_completer, site: "102", record: "new CM record"}
+    change: "add CM: CMTRT 'prednisona', CMINDC 'dermatitis', 20 mg, QD, ORAL, from study day 8 to day 12"
+    description: Oral corticosteroid during treatment, prohibited by the protocol.
+    expected_layer: 3
+    expected_rule: RL002
+    confidence: high
+
+  - id: D20
+    stage: raw
+    domain: VS
+    variable: VSORRES
+    target: {subject_type: randomized_completer, site: "103", record: "VS, visit V2, VSTESTCD DIABP"}
+    change: "swap the two digits of the value (e.g. 87 -> 78), keeping it below SYSBP"
+    description: Diastolic pressure transcribed with swapped digits, still plausible.
+    expected_layer: 3
+    expected_rule: none
+    confidence: high
+
+  - id: D21
+    stage: raw
+    domain: AE
+    variable: AESTDAT
+    target: {subject_type: randomized_completer, site: "101", needs: [AE with a complete start date on or after study day 11], record: "first such AE"}
+    change: "move AESTDAT 10 days earlier (wrong day of the month typed, e.g. 21 instead of 11)"
+    description: Adverse event start date with the wrong day, still after Day 1 and inside the study.
+    expected_layer: 3
+    expected_rule: none
+    confidence: high
+
+  - id: D22
+    stage: raw
+    domain: DM
+    variable: BRTHDAT, SEX, RACE, ETHNIC
+    target: {subject_type: randomized_completer, site: "102", record: "DM"}
+    change: "copy BRTHDAT, SEX, RACE and ETHNIC from the next randomized completer at the same site (by SUBJID); log both subjects"
+    description: The same person apparently enrolled twice under two subject numbers.
+    expected_layer: 3
+    expected_rule: none (EC061 compares subject numbers only)
+    confidence: high
+
+  - id: D23
+    stage: raw
+    domain: QS
+    variable: QSORRES
+    target: {subject_type: randomized_completer, site: "103", record: "QS, visit V2, the item scores"}
+    change: "set the scores so that only 2 of the 4 items are 2 or 3; the subject stays randomized"
+    description: Subject randomized although the baseline symptom criterion (I5) was not met.
+    expected_layer: 1
+    expected_rule: EC041
+    confidence: high
+
+  - id: D25
+    stage: raw
+    domain: DA
+    variable: DAREFID
+    target: {subject_type: randomized_completer, site: "103", record: "DA, visit V3, DATESTCD DISPAMT"}
+    change: "replace the bottle number with an unused bottle number that the randomization list assigns to the other arm"
+    description: Wrong bottle dispensed, from the other treatment arm (a real dosing and unblinding risk).
+    expected_layer: 3
+    expected_rule: none (no reconciliation with the randomization list; in practice the IxRS prevents it)
+    confidence: high
+
+  - id: D26
+    stage: raw
+    domain: QS
+    variable: QSTESTCD, QSORRES, QSDAT
+    target: {subject_type: randomized_completer, site: "103", record: "QS, visit V3, all rows"}
+    change: "delete every QS row of visit V3 (the page was never entered)"
+    description: A whole CRF page missing for a visit that took place.
+    expected_layer: 1
+    expected_rule: EC005
+    confidence: high
+
+  - id: D29
+    stage: raw
+    domain: VS
+    variable: VSORRES
+    target: {subject_type: randomized_completer, site: "103", record: "VS, visit V4, VSTESTCD TEMP"}
+    change: "replace the value with its Fahrenheit equivalent (e.g. 36.8 -> 98.2); the unit stays C"
+    description: Temperature read from a thermometer set to Fahrenheit and entered as Celsius.
+    expected_layer: 1
+    expected_rule: EC020
+    confidence: high
+
+  # ------------------------------------------------ sdtm stage (programming errors)
+  - id: D09
+    stage: sdtm
+    domain: AE
+    variable: AESEV
+    target: {subject_type: randomized_completer, site: "101", needs: [AE with AESEV MILD], record: "first such AE"}
+    change: "set AESEV to 'Leve'"
+    description: Severity not mapped to controlled terminology.
+    expected_layer: 2
+    expected_rule: CORE controlled terminology check for AESEV
+    confidence: high
+
+  - id: D10
+    stage: sdtm
+    domain: AE
+    variable: AESTDTC
+    target: {subject_type: randomized_completer, site: "102", needs: [AE], record: "first AE"}
+    change: "write the date without zero padding (e.g. 2025-3-5)"
+    description: Date not in ISO 8601 format.
+    expected_layer: 2
+    expected_rule: CORE ISO 8601 format check
+    confidence: high
+
+  - id: D11
+    stage: sdtm
+    domain: AE
+    variable: USUBJID
+    target: {subject_type: randomized_completer, site: "103", needs: [AE], record: "first AE"}
+    change: "set USUBJID to FICT-RHI-201-103-099, a subject that does not exist in DM"
+    description: Adverse event of a subject who is not in DM.
+    expected_layer: 2
+    expected_rule: CORE check that every USUBJID exists in DM
+    confidence: high
+
+  - id: D12
+    stage: sdtm
+    domain: AE
+    variable: AESEQ
+    target: {subject_type: randomized_completer, site: "101", needs: [2 AEs], record: "second AE"}
+    change: "set AESEQ equal to the first AE of the same subject"
+    description: Two records with the same sequence number.
+    expected_layer: 2
+    expected_rule: CORE uniqueness check on --SEQ
+    confidence: high
+
+  - id: D13
+    stage: sdtm
+    domain: DM
+    variable: SEX
+    target: {subject_type: randomized_completer, site: "102", record: "DM"}
+    change: "set SEX to 'Female' (for an F subject) or 'Male' (for an M subject)"
+    description: Sex not mapped to controlled terminology.
+    expected_layer: 2
+    expected_rule: CORE controlled terminology check for SEX
+    confidence: high
+
+  - id: D14
+    stage: sdtm
+    domain: DM
+    variable: ARMCD, ARM, ARMNRS
+    target: {subject_type: randomized_completer, site: "103", record: "DM"}
+    change: "blank ARMCD and ARM, leave ARMNRS blank"
+    description: Randomized subject with no planned arm and no reason.
+    expected_layer: 2
+    expected_rule: CORE check on ARMCD / ARMNRS
+    confidence: high
+
+  - id: D15
+    stage: sdtm
+    domain: VS
+    variable: VSORRESU, VSSTRESU
+    target: {subject_type: randomized_completer, site: "101", record: "VS, visit V2, VSTESTCD PULSE"}
+    change: "blank VSORRESU and VSSTRESU"
+    description: Numeric result without a unit.
+    expected_layer: 2
+    expected_rule: CORE check that a result with a value has a unit
+    confidence: high
+
+  - id: D16
+    stage: sdtm
+    domain: AE
+    variable: AEOUT, AESER, AESDTH
+    target: {subject_type: randomized_completer, site: "102", needs: [AE with AESER N], record: "first such AE"}
+    change: "set AEOUT to FATAL; leave AESER = N and AESDTH = N"
+    description: Non-serious adverse event with a fatal outcome.
+    expected_layer: 2
+    expected_rule: not known which CORE rule, if any, compares AEOUT with AESER / AESDTH
+    confidence: low
+
+  - id: D17
+    stage: sdtm
+    domain: AE
+    variable: AEDECOD
+    target: {subject_type: randomized_completer, site: "103", needs: [AE with AETERM meaning headache], record: "first such AE"}
+    change: "code the term to the fake dictionary term for migraine instead of headache"
+    description: Verbatim term coded to the wrong dictionary term.
+    expected_layer: 3
+    expected_rule: RL003
+    confidence: high
+
+  - id: D18
+    stage: sdtm
+    domain: DM
+    variable: ARMCD, ARM, ACTARMCD, ACTARM
+    target: {subject_type: randomized_completer, site: "101", record: "DM"}
+    change: "swap the arm to the other treatment group (valid values, wrong subject)"
+    description: Subject assigned to the wrong arm compared with the randomization list.
+    expected_layer: 3
+    expected_rule: none
+    confidence: high
+
+  - id: D24
+    stage: sdtm
+    domain: QS
+    variable: QSSTRESN
+    target: {subject_type: randomized_completer, site: "102", record: "QS, visit V4, derived TNSS total"}
+    change: "add 1 to the derived total"
+    description: Derived TNSS total that does not equal the sum of its four items.
+    expected_layer: 3
+    expected_rule: none
+    confidence: high
+
+  - id: D27
+    stage: sdtm
+    domain: AE
+    variable: AESTDTC
+    target: {subject_type: randomized_completer, site: "any", needs: [AE with a partial start date], record: "first such AE"}
+    change: "write AESTDTC as the first day of the month (e.g. 2025-10 -> 2025-10-01) instead of keeping the collected precision"
+    description: A partial date imputed in SDTM, which must keep the precision that was collected.
+    expected_layer: 3
+    expected_rule: none (a complete date is valid ISO 8601, so nothing can tell it was imputed)
+    confidence: high
+
+  - id: D28
+    stage: sdtm
+    domain: VS
+    variable: VSDY
+    target: {subject_type: randomized_completer, site: "103", record: "VS, all records after Day 1"}
+    change: "compute VSDY as the date minus RFSTDTC, without adding 1, so Day 15 becomes 14"
+    description: Study day computed as if there were a Day 0.
+    expected_layer: 2
+    expected_rule: a CORE check that --DY agrees with --DTC and RFSTDTC, if CORE 1.0.0 has one
+    confidence: low
