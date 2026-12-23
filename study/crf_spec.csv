@@ -8,8 +8,8 @@ CM,CMSPID,CM line number,text,,Y,1-n per subject,log,Key on log forms (CDASH spo
 MH,MHSPID,MH line number,text,,Y,1-n per subject,V1,Key on log forms (CDASH sponsor-defined identifier)
 DM,BRTHDAT,Date of birth,date,DD-MMM-YYYY,Y,,V1,AGE is derived in SDTM from BRTHDAT and the consent date
 DM,SEX,Sex,choice,,Y,M; F,V1,CT codelist SEX
-DM,ETHNIC,Ethnicity,choice,,Y,HISPANIC OR LATINO; NOT HISPANIC OR LATINO; NOT REPORTED; UNKNOWN,V1,CT codelist ETHNIC (FDA categories)
-DM,RACE,Race,choice,,Y,AMERICAN INDIAN OR ALASKA NATIVE; ASIAN; BLACK OR AFRICAN AMERICAN; NATIVE HAWAIIAN OR OTHER PACIFIC ISLANDER; WHITE; NOT REPORTED; UNKNOWN,V1,CT codelist RACE (FDA categories)
+DM,ETHNIC,Ethnicity,choice,,Y,HISPANIC OR LATINO; NOT HISPANIC OR LATINO; NOT REPORTED; UNKNOWN,V1,CT codelist ETHNICC (as collected) in SDTM CT 2026-09-25
+DM,RACE,Race,choice,,Y,AMERICAN INDIAN OR ALASKA NATIVE; ASIAN; BLACK OR AFRICAN AMERICAN; NATIVE HAWAIIAN OR PACIFIC ISLANDER; WHITE; NOT REPORTED; UNKNOWN,V1,CT codelist RACEC (as collected) in SDTM CT 2026-09-25
 DS,DSCAT,Category of the event,choice,,Y,PROTOCOL MILESTONE; DISPOSITION EVENT,any,One record per event
 DS,DSDECOD,Event,choice,,Y,INFORMED CONSENT OBTAINED; RANDOMIZED; SCREEN FAILURE; COMPLETED; ADVERSE EVENT; WITHDRAWAL BY SUBJECT,any,CT codelists NCOMPLT and PROTMLST
 DS,DSTERM,Event as reported,text,200,Y,,any,Free text; equals DSDECOD unless the site adds detail

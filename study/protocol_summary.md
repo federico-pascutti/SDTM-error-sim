@@ -9,6 +9,11 @@
 | Item | Value |
 |---|---|
 | Study | FICT-RHI-201 |
+| Title | A Phase II, Randomized, Double-Blind, Placebo-Controlled Study of FICT-001 10 mg in Seasonal Allergic Rhinitis (fictional study) |
+| Trial type | Efficacy and safety |
+| Add-on to existing treatment | No |
+| Registry identifier | None (fictional study, not registered) |
+| Data cutoff | 31-DEC-2025 |
 | Sponsor | Fictional Sponsor |
 | Phase | II |
 | Indication | Seasonal allergic rhinitis (SAR) |
@@ -126,6 +131,8 @@ The guidance gives 5 to 10 days for the second-generation antihistamines; the pr
 - 4 screen failures (section 4).
 
 ## 9. SDTM domains in scope
+
+Standards: SDTM v2.0 and SDTMIG v3.4, with SDTM Controlled Terminology 2026-09-25.
 
 DM, IE, MH, AE, CM, EX, DA, VS, QS, DS, TS. DA holds the tablet counts. EX has one run-in record (placebo) and one record
 per double-blind interval between visits. AE terms are coded with a fake dictionary in everything that is published
