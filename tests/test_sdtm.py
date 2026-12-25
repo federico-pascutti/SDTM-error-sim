@@ -67,11 +67,12 @@ def check_seq(rows, domain: str) -> None:
 def test_dm(sdtm, study_dirs):
     dm = {r["USUBJID"]: r for r in sdtm["DM"]}
     assert sorted(dm) == sorted(u(s) for s in SCREENED)
+    assert len({r["SUBJID"] for r in dm.values()}) == len(SCREENED)  # unique within the study
     arms = randomization(study_dirs)
     for key, r in dm.items():
         site, subj = key.split("-")[-2:]
         failure = f"{site}-{subj}" in SCREEN_FAILURES
-        assert (r["STUDYID"], r["DOMAIN"], r["SITEID"], r["SUBJID"]) == (STUDYID, "DM", site, subj)
+        assert (r["STUDYID"], r["DOMAIN"], r["SITEID"], r["SUBJID"]) == (STUDYID, "DM", site, f"{site}-{subj}")
         assert r["COUNTRY"] == COUNTRY[site]
         assert r["ARMNRS"] == ("SCREEN FAILURE" if failure else None)
         assert r["AGEU"] == "YEARS" and 18 <= r["AGE"] <= 65
@@ -122,10 +123,14 @@ def test_mh(sdtm, study_dirs):
     rows = sdtm["MH"]
     assert len(rows) == len(raw(study_dirs, "MH"))
     rf = {r["USUBJID"]: r["RFICDTC"] for r in sdtm["DM"]}
+    day1 = {r["USUBJID"]: r["RFSTDTC"] for r in sdtm["DM"]}
     for r in rows:
         assert r["MHTERM"].isascii()
         assert r["MHDTC"] == rf[r["USUBJID"]]
         assert r["MHSTDTC"] < r["MHDTC"]  # medical history starts before consent (protocol section 7)
+        for day, dtc in (("MHSTDY", "MHSTDTC"), ("MHENDY", "MHENDTC")):
+            assert (r[day] is None) == (len(r[dtc] or "") < 10 or day1[r["USUBJID"]] is None)
+        assert r["MHSTDY"] is None or r["MHSTDY"] < 0  # starts before consent, so before Day 1
         if r["MHENRTPT"] == "ONGOING":
             assert r["MHENDTC"] is None and r["MHENTPT"] == r["MHDTC"]
         else:

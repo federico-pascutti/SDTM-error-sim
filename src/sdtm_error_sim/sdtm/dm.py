@@ -15,7 +15,7 @@ def map_dm(study: Study) -> list[Row]:
         s = study.subjects[f"{raw['STUDYID']}-{raw['SITEID']}-{raw['SUBJID']}"]
         birth = parse_raw(raw["BRTHDAT"]).to_date()
         rows.append({
-            "STUDYID": STUDYID, "DOMAIN": "DM", "USUBJID": s.usubjid, "SUBJID": raw["SUBJID"],
+            "STUDYID": STUDYID, "DOMAIN": "DM", "USUBJID": s.usubjid, "SUBJID": f"{raw['SITEID']}-{raw['SUBJID']}",
             "RFSTDTC": s.rfstdtc, "RFENDTC": s.rfendtc, "RFXSTDTC": s.rfxstdtc, "RFXENDTC": s.rfxendtc,
             "RFICDTC": s.rficdtc, "RFPENDTC": s.rfpendtc, "DTHDTC": "", "DTHFL": "",
             "SITEID": raw["SITEID"], "BRTHDTC": iso(raw["BRTHDAT"]),
