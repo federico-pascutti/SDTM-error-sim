@@ -206,3 +206,13 @@ E2_PROHIBITED_CM = Medication("loratadina", "10", "mg", "QD", "ORAL")
 E2_DAYS_BEFORE_V1 = (3, 8)
 # Days that the subject took that medication (lowest, highest).
 E2_DURATION = (5, 20)
+
+# ---------------------------------------------------------------- queries
+# The system clock is never used, so two runs give the same files.
+# Date on which every query is opened: the day after the data cutoff.
+QUERY_OPENED_DATE = "01-JAN-2026"
+# Date on which every query is answered, the data are corrected and the query is closed.
+QUERY_ANSWERED_DATE = "08-JAN-2026"
+# Who opens and who answers the queries: roles, never names.
+QUERY_OPENED_BY = "Data management"
+QUERY_ANSWERED_BY = "Site {site} study coordinator"

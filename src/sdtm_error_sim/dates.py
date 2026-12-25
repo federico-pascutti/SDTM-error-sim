@@ -70,6 +70,12 @@ def years_before(ref: date, years: int) -> date:
         return date(ref.year - years, 2, 28)
 
 
+def month_before(d: date) -> date:
+    """The same day one calendar month earlier, clamped to the last day of that month."""
+    last_of_previous = d.replace(day=1) - timedelta(days=1)
+    return last_of_previous.replace(day=min(d.day, last_of_previous.day))
+
+
 def study_day(d: date, day1: date) -> int:
     """Study day of d. Day 1 is day1 and the day before is Day -1; there is no Day 0."""
     days = (d - day1).days

@@ -10,6 +10,7 @@ from sdtm_error_sim.dates import (
     day1_for_study_day,
     format_partial,
     format_raw,
+    month_before,
     parse_raw,
     study_day,
     years_before,
@@ -119,3 +120,17 @@ def test_partial_dates():
 def test_invalid_dates_are_rejected(text):
     with pytest.raises(ValueError):
         parse_raw(text)
+
+
+@pytest.mark.parametrize(
+    "day, expected",
+    [
+        (date(2025, 3, 31), date(2025, 2, 28)),
+        (date(2024, 3, 31), date(2024, 2, 29)),
+        (date(2025, 10, 31), date(2025, 9, 30)),
+        (date(2025, 9, 15), date(2025, 8, 15)),
+        (date(2025, 1, 31), date(2024, 12, 31)),
+    ],
+)
+def test_month_before_is_clamped_to_the_last_day(day, expected):
+    assert month_before(day) == expected
