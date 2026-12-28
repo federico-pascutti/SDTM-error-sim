@@ -71,3 +71,19 @@ Every query, and every CORE finding left after the same two filters, that matche
 
 Known limit: if a defect triggers a rule that already fires on the same record in the clean baseline, the finding is not new and
 gives no credit.
+
+## Seed sweep
+
+Decided by Federico Pascutti, 2026-12-28, before any sweep run. `make sweep` repeats the whole experiment for a fixed list of seeds
+(1 to 20, written in the Makefile). The main result stays the one from seed 20261218.
+
+1. **Not injected:** no subject matches the target, or the change cannot be made or leaves the data as they were. The defect is not
+   moved to another subject or record, and the reason is recorded.
+2. **Subjects stay used:** when a change cannot be made or has no effect, its subject still counts as used, so the targets of the
+   other defects do not move.
+3. Every detection count is shown with the number of seeds where that defect was injected.
+4. Rules marked "no" in `docs/core_findings.md` are ignored for every seed. Each seed has its own clean baseline.
+
+Readings 1 and 2 were decided after a dry run of the 20 seeds that only resolved the targets and injected the defects, with no edit
+checks, no CORE and no scoring. In it, D10 was not injected in 12 seeds (the start date has no zero to remove), D20 in 4 (the two digits
+are equal, or the swap gives a leading zero) and D17 in 1 (no randomized completer at site 103 has a headache event).

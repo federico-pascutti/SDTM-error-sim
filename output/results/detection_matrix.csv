@@ -1,0 +1,30 @@
+DEFECT_ID,STAGE,DOMAIN,VARIABLE,USUBJID,DESCRIPTION,EXPECTED_LAYER,CONFIDENCE,LAYER,LAYER_STRICT,AS_EXPECTED,AS_EXPECTED_STRICT,MATCH_BASIS,RULES,RECORDS_SEEDED,RECORDS_DETECTED,IN_LISTING
+D01,raw,VS,VSORRES,FICT-RHI-201-101-001,Systolic pressure typed with an extra zero.,1,high,1,1,yes,yes,,EC020,1,1,
+D02,raw,AE,AEENDAT,FICT-RHI-201-101-002,Adverse event end date before its start date.,1,high,1,1,yes,yes,,EC031,1,1,
+D03,raw,AE,AESEV,FICT-RHI-201-102-001,Adverse event severity left empty.,1,high,1,1,yes,yes,,EC001,1,1,
+D04,raw,VS,VSDAT,FICT-RHI-201-102-002,Week 2 vital signs dated outside the visit window.,1,high,1,1,yes,yes,,EC034,4,4,
+D05,raw,AE,AESTDAT,FICT-RHI-201-103-001,A condition already present before consent recorded as an adverse event (it belongs only in medical history).,1,high,1,1,yes,yes,,EC032,1,1,
+D06,raw,VS,VSORRES,FICT-RHI-201-103-002,Adult weight of about 7 kg.,3,high,3,3,yes,yes,,,1,0,none
+D07,raw,VS,VSTESTCD,FICT-RHI-201-101-003,The same measurement entered twice at one visit.,1,high,1,1,yes,yes,,EC062,1,1,
+D08,raw,EX,EXENDAT,FICT-RHI-201-102-006,Study drug recorded after the subject stopped treatment.,3,low,2,2,no,no,listed,CORE-002089 (listed),1,1,
+D19,raw,CM,CMTRT,FICT-RHI-201-102-003,"Oral corticosteroid during treatment, prohibited by the protocol.",3,high,3,3,yes,yes,,,1,0,RL002
+D20,raw,VS,VSORRES,FICT-RHI-201-103-003,"Diastolic pressure transcribed with swapped digits, still plausible.",3,high,3,3,yes,yes,,,1,0,none
+D21,raw,AE,AESTDAT,FICT-RHI-201-101-006,"Adverse event start date with the wrong day, still after Day 1 and inside the study.",3,high,3,3,yes,yes,,,1,0,RL003; RL004
+D22,raw,DM,"BRTHDAT, SEX, RACE, ETHNIC",FICT-RHI-201-102-004,The same person apparently enrolled twice under two subject numbers.,3,high,3,3,yes,yes,,,1,0,none
+D23,raw,QS,QSORRES,FICT-RHI-201-103-004,Subject randomized although the baseline symptom criterion (I5) was not met.,1,high,1,1,yes,yes,,EC041,1,1,
+D25,raw,DA,DAREFID,FICT-RHI-201-103-005,"Wrong bottle dispensed, from the other treatment arm (a real dosing and unblinding risk).",3,high,3,3,yes,yes,,,1,0,none
+D26,raw,QS,"QSTESTCD, QSORRES, QSDAT",FICT-RHI-201-103-006,A whole CRF page missing for a visit that took place.,1,high,1,1,yes,yes,,EC005,4,4,
+D29,raw,VS,VSORRES,FICT-RHI-201-103-007,Temperature read from a thermometer set to Fahrenheit and entered as Celsius.,1,high,1,1,yes,yes,,EC020,1,1,
+D09,sdtm,AE,AESEV,FICT-RHI-201-101-007,Severity not mapped to controlled terminology.,2,high,3,3,no,no,,,1,0,RL003; RL004
+D10,sdtm,AE,AESTDTC,FICT-RHI-201-102-007,Date not in ISO 8601 format.,2,high,2,3,yes,no,derived,CORE-000701 (derived),1,1,RL003; RL004
+D11,sdtm,AE,USUBJID,FICT-RHI-201-103-008,Adverse event of a subject who is not in DM.,2,high,2,2,yes,yes,listed,CORE-000201 (listed); CORE-000701 (derived),1,1,
+D12,sdtm,AE,AESEQ,FICT-RHI-201-101-008,Two records with the same sequence number.,2,high,2,2,yes,yes,message,CORE-000544 (message),1,1,
+D13,sdtm,DM,SEX,FICT-RHI-201-102-008,Sex not mapped to controlled terminology.,2,high,3,3,no,no,,,1,0,none
+D14,sdtm,DM,"ARMCD, ARM, ARMNRS",FICT-RHI-201-103-009,Randomized subject with no planned arm and no reason.,2,high,2,2,yes,yes,listed,CORE-000045 (listed); CORE-000046 (listed); CORE-000223 (listed); CORE-000224 (listed),1,1,
+D15,sdtm,VS,"VSORRESU, VSSTRESU",FICT-RHI-201-101-009,Numeric result without a unit.,2,high,3,3,no,no,,,1,0,none
+D16,sdtm,AE,"AEOUT, AESER, AESDTH",FICT-RHI-201-102-010,Non-serious adverse event with a fatal outcome.,2,low,2,2,yes,yes,listed,CORE-000841 (listed),1,1,
+D17,sdtm,AE,AEDECOD,FICT-RHI-201-103-010,Verbatim term coded to the wrong dictionary term.,3,high,2,2,no,no,listed,CORE-002037 (listed),1,1,
+D18,sdtm,DM,"ARMCD, ARM, ACTARMCD, ACTARM",FICT-RHI-201-101-010,Subject assigned to the wrong arm compared with the randomization list.,3,high,3,3,yes,yes,,,1,0,none
+D24,sdtm,QS,QSSTRESN,FICT-RHI-201-102-011,Derived TNSS total that does not equal the sum of its four items.,3,high,3,3,yes,yes,,,1,0,none
+D27,sdtm,AE,AESTDTC,FICT-RHI-201-101-005,"A partial date imputed in SDTM, which must keep the precision that was collected.",3,high,3,3,yes,yes,,,1,0,RL003; RL004
+D28,sdtm,VS,VSDY,FICT-RHI-201-103-011,Study day computed as if there were a Day 0.,2,low,2,2,yes,yes,listed,CORE-000529 (listed),12,12,

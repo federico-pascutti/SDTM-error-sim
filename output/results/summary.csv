@@ -1,0 +1,12 @@
+SECTION,ITEM,STRICT,INCLUSIVE
+defects,layer 1 (edit check query),9,9
+defects,layer 2 (CORE finding),7,8
+defects,reached layer 3,13,12
+defects,total,29,29
+defects,expected layer was right,23,24
+false positives,query: total,0,0
+false positives,CORE: total,23,23
+false positives,CORE: CORE-000254,1,1
+false positives,CORE: CORE-000544,1,1
+false positives,CORE: CORE-000699,1,1
+false positives,CORE: CORE-002037,20,20

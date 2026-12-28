@@ -14,6 +14,7 @@ reference/*
 !reference/thresholds.md
 meddra/
 
-# Generated data and outputs (rebuilt with make)
+# Generated data and outputs (rebuilt with make); only the result tables are kept
 data/
-output/
+output/*
+!output/results/
