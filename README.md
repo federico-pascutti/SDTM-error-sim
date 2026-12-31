@@ -198,4 +198,4 @@ Federico Pascutti
 
 Bachelor's degree in Biotechnology and PhD candidate in molecular biology, moving into clinical data management.
 
-https://www.linkedin.com/in/federico-pascutti-8788082a0
+https://www.linkedin.com/in/federico-pascutti
