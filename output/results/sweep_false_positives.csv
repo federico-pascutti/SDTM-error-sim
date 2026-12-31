@@ -1,0 +1,441 @@
+SEED,SOURCE,RULE_ID,USUBJID,DOMAIN,RECORD_KEY,VARIABLES,TEXT,SAME_RULE_AS_MATCHED_DETECTION,SUBJECT_HAS_DEFECT
+1,CORE,CORE-000254,FICT-RHI-201-102-010,DM,,DTHFL; AEOUT; AETERM; AESTDTC,DTHFL is not equal to 'Y' but AEOUT in AE dataset is equal to 'FATAL'.,no,yes
+1,CORE,CORE-000544,FICT-RHI-201-101-010,AE,1,DOMAIN; POOLID,"AESEQ must be a unique number per USUBJID per domain, or a unique number per POOLID per domain, including when the domain is split into multiple files.",yes,yes
+1,CORE,CORE-000699,FICT-RHI-201-101-001,VS,SCREENING/PULSE,VSTESTCD; VSCAT; VSSCAT; VSSPEC; VSMETHOD; VSSTAT,"Standard unit (VSSTRESU) is not consistent within the same assessment (VSTESTCD, VSCAT, VSSCAT, VSSPEC, VSMETHOD).",no,yes
+1,CORE,CORE-002037,FICT-RHI-201-101-001,AE,2,AEDECOD; AETERM,AEDECOD is not consistent for records with identical AETERM values.,yes,yes
+1,CORE,CORE-002037,FICT-RHI-201-101-006,AE,1,AEDECOD; AETERM,AEDECOD is not consistent for records with identical AETERM values.,yes,yes
+1,CORE,CORE-002037,FICT-RHI-201-101-010,AE,2,AEDECOD; AETERM,AEDECOD is not consistent for records with identical AETERM values.,yes,yes
+1,CORE,CORE-002037,FICT-RHI-201-101-012,AE,1,AEDECOD; AETERM,AEDECOD is not consistent for records with identical AETERM values.,yes,yes
+1,CORE,CORE-002037,FICT-RHI-201-101-017,AE,2,AEDECOD; AETERM,AEDECOD is not consistent for records with identical AETERM values.,yes,no
+1,CORE,CORE-002037,FICT-RHI-201-101-018,AE,1,AEDECOD; AETERM,AEDECOD is not consistent for records with identical AETERM values.,yes,no
+1,CORE,CORE-002037,FICT-RHI-201-101-022,AE,2,AEDECOD; AETERM,AEDECOD is not consistent for records with identical AETERM values.,yes,no
+1,CORE,CORE-002037,FICT-RHI-201-102-001,AE,1,AEDECOD; AETERM,AEDECOD is not consistent for records with identical AETERM values.,yes,yes
+1,CORE,CORE-002037,FICT-RHI-201-102-002,AE,2,AEDECOD; AETERM,AEDECOD is not consistent for records with identical AETERM values.,yes,yes
+1,CORE,CORE-002037,FICT-RHI-201-102-003,AE,3,AEDECOD; AETERM,AEDECOD is not consistent for records with identical AETERM values.,yes,yes
+1,CORE,CORE-002037,FICT-RHI-201-102-007,AE,1,AEDECOD; AETERM,AEDECOD is not consistent for records with identical AETERM values.,yes,no
+1,CORE,CORE-002037,FICT-RHI-201-102-010,AE,1,AEDECOD; AETERM,AEDECOD is not consistent for records with identical AETERM values.,yes,yes
+1,CORE,CORE-002037,FICT-RHI-201-102-013,AE,2,AEDECOD; AETERM,AEDECOD is not consistent for records with identical AETERM values.,yes,no
+1,CORE,CORE-002037,FICT-RHI-201-102-014,AE,2,AEDECOD; AETERM,AEDECOD is not consistent for records with identical AETERM values.,yes,no
+1,CORE,CORE-002037,FICT-RHI-201-103-002,AE,3,AEDECOD; AETERM,AEDECOD is not consistent for records with identical AETERM values.,yes,yes
+1,CORE,CORE-002037,FICT-RHI-201-103-003,AE,1,AEDECOD; AETERM,AEDECOD is not consistent for records with identical AETERM values.,yes,yes
+1,CORE,CORE-002037,FICT-RHI-201-103-006,AE,2,AEDECOD; AETERM,AEDECOD is not consistent for records with identical AETERM values.,yes,yes
+1,CORE,CORE-002037,FICT-RHI-201-103-009,AE,3,AEDECOD; AETERM,AEDECOD is not consistent for records with identical AETERM values.,yes,yes
+1,CORE,CORE-002037,FICT-RHI-201-103-013,AE,2,AEDECOD; AETERM,AEDECOD is not consistent for records with identical AETERM values.,yes,no
+1,CORE,CORE-002037,FICT-RHI-201-103-020,AE,2,AEDECOD; AETERM,AEDECOD is not consistent for records with identical AETERM values.,yes,no
+2,CORE,CORE-000254,FICT-RHI-201-102-011,DM,,DTHFL; AEOUT; AETERM; AESTDTC,DTHFL is not equal to 'Y' but AEOUT in AE dataset is equal to 'FATAL'.,no,yes
+2,CORE,CORE-000544,FICT-RHI-201-101-008,AE,1,DOMAIN; POOLID,"AESEQ must be a unique number per USUBJID per domain, or a unique number per POOLID per domain, including when the domain is split into multiple files.",yes,yes
+2,CORE,CORE-000699,FICT-RHI-201-101-001,VS,SCREENING/PULSE,VSTESTCD; VSCAT; VSSCAT; VSSPEC; VSMETHOD; VSSTAT,"Standard unit (VSSTRESU) is not consistent within the same assessment (VSTESTCD, VSCAT, VSSCAT, VSSPEC, VSMETHOD).",no,yes
+2,CORE,CORE-002037,FICT-RHI-201-101-006,AE,1,AEDECOD; AETERM,AEDECOD is not consistent for records with identical AETERM values.,yes,yes
+2,CORE,CORE-002037,FICT-RHI-201-101-010,AE,2,AEDECOD; AETERM,AEDECOD is not consistent for records with identical AETERM values.,yes,no
+2,CORE,CORE-002037,FICT-RHI-201-101-012,AE,1,AEDECOD; AETERM,AEDECOD is not consistent for records with identical AETERM values.,yes,no
+2,CORE,CORE-002037,FICT-RHI-201-101-013,AE,2,AEDECOD; AETERM,AEDECOD is not consistent for records with identical AETERM values.,yes,no
+2,CORE,CORE-002037,FICT-RHI-201-101-017,AE,2,AEDECOD; AETERM,AEDECOD is not consistent for records with identical AETERM values.,yes,no
+2,CORE,CORE-002037,FICT-RHI-201-101-021,AE,1,AEDECOD; AETERM,AEDECOD is not consistent for records with identical AETERM values.,yes,no
+2,CORE,CORE-002037,FICT-RHI-201-101-022,AE,3,AEDECOD; AETERM,AEDECOD is not consistent for records with identical AETERM values.,yes,no
+2,CORE,CORE-002037,FICT-RHI-201-102-006,AE,1,AEDECOD; AETERM,AEDECOD is not consistent for records with identical AETERM values.,yes,yes
+2,CORE,CORE-002037,FICT-RHI-201-102-008,AE,2,AEDECOD; AETERM,AEDECOD is not consistent for records with identical AETERM values.,yes,yes
+2,CORE,CORE-002037,FICT-RHI-201-102-011,AE,2,AEDECOD; AETERM,AEDECOD is not consistent for records with identical AETERM values.,yes,yes
+2,CORE,CORE-002037,FICT-RHI-201-102-012,AE,1,AEDECOD; AETERM,AEDECOD is not consistent for records with identical AETERM values.,yes,no
+2,CORE,CORE-002037,FICT-RHI-201-102-017,AE,3,AEDECOD; AETERM,AEDECOD is not consistent for records with identical AETERM values.,yes,no
+2,CORE,CORE-002037,FICT-RHI-201-102-019,AE,1,AEDECOD; AETERM,AEDECOD is not consistent for records with identical AETERM values.,yes,no
+2,CORE,CORE-002037,FICT-RHI-201-102-020,AE,1,AEDECOD; AETERM,AEDECOD is not consistent for records with identical AETERM values.,yes,no
+2,CORE,CORE-002037,FICT-RHI-201-102-021,AE,1,AEDECOD; AETERM,AEDECOD is not consistent for records with identical AETERM values.,yes,no
+2,CORE,CORE-002037,FICT-RHI-201-103-003,AE,2,AEDECOD; AETERM,AEDECOD is not consistent for records with identical AETERM values.,yes,yes
+2,CORE,CORE-002037,FICT-RHI-201-103-004,AE,2,AEDECOD; AETERM,AEDECOD is not consistent for records with identical AETERM values.,yes,yes
+2,CORE,CORE-002037,FICT-RHI-201-103-005,AE,1,AEDECOD; AETERM,AEDECOD is not consistent for records with identical AETERM values.,yes,yes
+2,CORE,CORE-002037,FICT-RHI-201-103-006,AE,1,AEDECOD; AETERM,AEDECOD is not consistent for records with identical AETERM values.,yes,yes
+2,CORE,CORE-002037,FICT-RHI-201-103-020,AE,1,AEDECOD; AETERM,AEDECOD is not consistent for records with identical AETERM values.,yes,no
+3,CORE,CORE-000254,FICT-RHI-201-102-010,DM,,DTHFL; AEOUT; AETERM; AESTDTC,DTHFL is not equal to 'Y' but AEOUT in AE dataset is equal to 'FATAL'.,no,yes
+3,CORE,CORE-000544,FICT-RHI-201-101-006,AE,1,DOMAIN; POOLID,"AESEQ must be a unique number per USUBJID per domain, or a unique number per POOLID per domain, including when the domain is split into multiple files.",yes,yes
+3,CORE,CORE-000699,FICT-RHI-201-101-001,VS,SCREENING/PULSE,VSTESTCD; VSCAT; VSSCAT; VSSPEC; VSMETHOD; VSSTAT,"Standard unit (VSSTRESU) is not consistent within the same assessment (VSTESTCD, VSCAT, VSSCAT, VSSPEC, VSMETHOD).",no,yes
+3,CORE,CORE-002037,FICT-RHI-201-101-007,AE,1,AEDECOD; AETERM,AEDECOD is not consistent for records with identical AETERM values.,yes,yes
+3,CORE,CORE-002037,FICT-RHI-201-101-012,AE,2,AEDECOD; AETERM,AEDECOD is not consistent for records with identical AETERM values.,yes,yes
+3,CORE,CORE-002037,FICT-RHI-201-101-013,AE,1,AEDECOD; AETERM,AEDECOD is not consistent for records with identical AETERM values.,yes,no
+3,CORE,CORE-002037,FICT-RHI-201-101-022,AE,1,AEDECOD; AETERM,AEDECOD is not consistent for records with identical AETERM values.,yes,no
+3,CORE,CORE-002037,FICT-RHI-201-102-006,AE,2,AEDECOD; AETERM,AEDECOD is not consistent for records with identical AETERM values.,yes,yes
+3,CORE,CORE-002037,FICT-RHI-201-102-007,AE,2,AEDECOD; AETERM,AEDECOD is not consistent for records with identical AETERM values.,yes,yes
+3,CORE,CORE-002037,FICT-RHI-201-102-008,AE,1,AEDECOD; AETERM,AEDECOD is not consistent for records with identical AETERM values.,yes,yes
+3,CORE,CORE-002037,FICT-RHI-201-102-014,AE,1,AEDECOD; AETERM,AEDECOD is not consistent for records with identical AETERM values.,yes,no
+3,CORE,CORE-002037,FICT-RHI-201-102-015,AE,1,AEDECOD; AETERM,AEDECOD is not consistent for records with identical AETERM values.,yes,no
+3,CORE,CORE-002037,FICT-RHI-201-102-016,AE,1,AEDECOD; AETERM,AEDECOD is not consistent for records with identical AETERM values.,yes,no
+3,CORE,CORE-002037,FICT-RHI-201-102-020,AE,2,AEDECOD; AETERM,AEDECOD is not consistent for records with identical AETERM values.,yes,no
+3,CORE,CORE-002037,FICT-RHI-201-102-021,AE,3,AEDECOD; AETERM,AEDECOD is not consistent for records with identical AETERM values.,yes,no
+3,CORE,CORE-002037,FICT-RHI-201-103-001,AE,1,AEDECOD; AETERM,AEDECOD is not consistent for records with identical AETERM values.,yes,yes
+3,CORE,CORE-002037,FICT-RHI-201-103-003,AE,3,AEDECOD; AETERM,AEDECOD is not consistent for records with identical AETERM values.,yes,no
+3,CORE,CORE-002037,FICT-RHI-201-103-004,AE,1,AEDECOD; AETERM,AEDECOD is not consistent for records with identical AETERM values.,yes,yes
+3,CORE,CORE-002037,FICT-RHI-201-103-006,AE,1,AEDECOD; AETERM,AEDECOD is not consistent for records with identical AETERM values.,yes,yes
+3,CORE,CORE-002037,FICT-RHI-201-103-013,AE,1,AEDECOD; AETERM,AEDECOD is not consistent for records with identical AETERM values.,yes,no
+3,CORE,CORE-002037,FICT-RHI-201-103-015,AE,1,AEDECOD; AETERM,AEDECOD is not consistent for records with identical AETERM values.,yes,no
+3,CORE,CORE-002037,FICT-RHI-201-103-018,AE,1,AEDECOD; AETERM,AEDECOD is not consistent for records with identical AETERM values.,yes,no
+3,CORE,CORE-002037,FICT-RHI-201-103-019,AE,3,AEDECOD; AETERM,AEDECOD is not consistent for records with identical AETERM values.,yes,no
+4,CORE,CORE-000254,FICT-RHI-201-102-010,DM,,DTHFL; AEOUT; AETERM; AESTDTC,DTHFL is not equal to 'Y' but AEOUT in AE dataset is equal to 'FATAL'.,no,yes
+4,CORE,CORE-000544,FICT-RHI-201-101-009,AE,1,DOMAIN; POOLID,"AESEQ must be a unique number per USUBJID per domain, or a unique number per POOLID per domain, including when the domain is split into multiple files.",yes,yes
+4,CORE,CORE-000699,FICT-RHI-201-101-001,VS,SCREENING/PULSE,VSTESTCD; VSCAT; VSSCAT; VSSPEC; VSMETHOD; VSSTAT,"Standard unit (VSSTRESU) is not consistent within the same assessment (VSTESTCD, VSCAT, VSSCAT, VSSPEC, VSMETHOD).",no,yes
+4,CORE,CORE-002037,FICT-RHI-201-101-009,AE,3,AEDECOD; AETERM,AEDECOD is not consistent for records with identical AETERM values.,yes,yes
+4,CORE,CORE-002037,FICT-RHI-201-101-014,AE,1,AEDECOD; AETERM,AEDECOD is not consistent for records with identical AETERM values.,yes,no
+4,CORE,CORE-002037,FICT-RHI-201-101-019,AE,1,AEDECOD; AETERM,AEDECOD is not consistent for records with identical AETERM values.,yes,no
+4,CORE,CORE-002037,FICT-RHI-201-101-020,AE,2,AEDECOD; AETERM,AEDECOD is not consistent for records with identical AETERM values.,yes,no
+4,CORE,CORE-002037,FICT-RHI-201-102-004,AE,2,AEDECOD; AETERM,AEDECOD is not consistent for records with identical AETERM values.,yes,yes
+4,CORE,CORE-002037,FICT-RHI-201-102-006,AE,1,AEDECOD; AETERM,AEDECOD is not consistent for records with identical AETERM values.,yes,yes
+4,CORE,CORE-002037,FICT-RHI-201-102-010,AE,1,AEDECOD; AETERM,AEDECOD is not consistent for records with identical AETERM values.,yes,yes
+4,CORE,CORE-002037,FICT-RHI-201-102-012,AE,2,AEDECOD; AETERM,AEDECOD is not consistent for records with identical AETERM values.,yes,no
+4,CORE,CORE-002037,FICT-RHI-201-102-014,AE,1,AEDECOD; AETERM,AEDECOD is not consistent for records with identical AETERM values.,yes,no
+4,CORE,CORE-002037,FICT-RHI-201-102-016,AE,2,AEDECOD; AETERM,AEDECOD is not consistent for records with identical AETERM values.,yes,yes
+4,CORE,CORE-002037,FICT-RHI-201-103-001,AE,1,AEDECOD; AETERM,AEDECOD is not consistent for records with identical AETERM values.,yes,yes
+4,CORE,CORE-002037,FICT-RHI-201-103-003,AE,2,AEDECOD; AETERM,AEDECOD is not consistent for records with identical AETERM values.,yes,yes
+4,CORE,CORE-002037,FICT-RHI-201-103-007,AE,1,AEDECOD; AETERM,AEDECOD is not consistent for records with identical AETERM values.,yes,yes
+4,CORE,CORE-002037,FICT-RHI-201-103-013,AE,3,AEDECOD; AETERM,AEDECOD is not consistent for records with identical AETERM values.,yes,no
+4,CORE,CORE-002037,FICT-RHI-201-103-014,AE,1,AEDECOD; AETERM,AEDECOD is not consistent for records with identical AETERM values.,yes,no
+4,CORE,CORE-002037,FICT-RHI-201-103-015,AE,2,AEDECOD; AETERM,AEDECOD is not consistent for records with identical AETERM values.,yes,no
+4,CORE,CORE-002037,FICT-RHI-201-103-016,AE,1,AEDECOD; AETERM,AEDECOD is not consistent for records with identical AETERM values.,yes,no
+4,CORE,CORE-002037,FICT-RHI-201-103-018,AE,2,AEDECOD; AETERM,AEDECOD is not consistent for records with identical AETERM values.,yes,no
+4,CORE,CORE-002037,FICT-RHI-201-103-019,AE,3,AEDECOD; AETERM,AEDECOD is not consistent for records with identical AETERM values.,yes,no
+4,CORE,CORE-002037,FICT-RHI-201-103-020,AE,3,AEDECOD; AETERM,AEDECOD is not consistent for records with identical AETERM values.,yes,no
+5,CORE,CORE-000254,FICT-RHI-201-102-011,DM,,DTHFL; AEOUT; AETERM; AESTDTC,DTHFL is not equal to 'Y' but AEOUT in AE dataset is equal to 'FATAL'.,no,yes
+5,CORE,CORE-000544,FICT-RHI-201-101-008,AE,1,DOMAIN; POOLID,"AESEQ must be a unique number per USUBJID per domain, or a unique number per POOLID per domain, including when the domain is split into multiple files.",yes,yes
+5,CORE,CORE-000699,FICT-RHI-201-101-001,VS,SCREENING/PULSE,VSTESTCD; VSCAT; VSSCAT; VSSPEC; VSMETHOD; VSSTAT,"Standard unit (VSSTRESU) is not consistent within the same assessment (VSTESTCD, VSCAT, VSSCAT, VSSPEC, VSMETHOD).",no,yes
+6,CORE,CORE-000254,FICT-RHI-201-102-011,DM,,DTHFL; AEOUT; AETERM; AESTDTC,DTHFL is not equal to 'Y' but AEOUT in AE dataset is equal to 'FATAL'.,no,yes
+6,CORE,CORE-000544,FICT-RHI-201-101-010,AE,1,DOMAIN; POOLID,"AESEQ must be a unique number per USUBJID per domain, or a unique number per POOLID per domain, including when the domain is split into multiple files.",yes,yes
+6,CORE,CORE-000699,FICT-RHI-201-101-001,VS,SCREENING/PULSE,VSTESTCD; VSCAT; VSSCAT; VSSPEC; VSMETHOD; VSSTAT,"Standard unit (VSSTRESU) is not consistent within the same assessment (VSTESTCD, VSCAT, VSSCAT, VSSPEC, VSMETHOD).",no,yes
+6,CORE,CORE-002037,FICT-RHI-201-101-002,AE,1,AEDECOD; AETERM,AEDECOD is not consistent for records with identical AETERM values.,yes,yes
+6,CORE,CORE-002037,FICT-RHI-201-101-003,AE,2,AEDECOD; AETERM,AEDECOD is not consistent for records with identical AETERM values.,yes,yes
+6,CORE,CORE-002037,FICT-RHI-201-101-007,AE,1,AEDECOD; AETERM,AEDECOD is not consistent for records with identical AETERM values.,yes,yes
+6,CORE,CORE-002037,FICT-RHI-201-101-012,AE,1,AEDECOD; AETERM,AEDECOD is not consistent for records with identical AETERM values.,yes,no
+6,CORE,CORE-002037,FICT-RHI-201-101-013,AE,3,AEDECOD; AETERM,AEDECOD is not consistent for records with identical AETERM values.,yes,no
+6,CORE,CORE-002037,FICT-RHI-201-101-017,AE,1,AEDECOD; AETERM,AEDECOD is not consistent for records with identical AETERM values.,yes,no
+6,CORE,CORE-002037,FICT-RHI-201-101-018,AE,2,AEDECOD; AETERM,AEDECOD is not consistent for records with identical AETERM values.,yes,no
+6,CORE,CORE-002037,FICT-RHI-201-101-020,AE,1,AEDECOD; AETERM,AEDECOD is not consistent for records with identical AETERM values.,yes,no
+6,CORE,CORE-002037,FICT-RHI-201-102-004,AE,1,AEDECOD; AETERM,AEDECOD is not consistent for records with identical AETERM values.,yes,yes
+6,CORE,CORE-002037,FICT-RHI-201-102-005,AE,3,AEDECOD; AETERM,AEDECOD is not consistent for records with identical AETERM values.,yes,yes
+6,CORE,CORE-002037,FICT-RHI-201-102-011,AE,1,AEDECOD; AETERM,AEDECOD is not consistent for records with identical AETERM values.,yes,yes
+6,CORE,CORE-002037,FICT-RHI-201-102-014,AE,1,AEDECOD; AETERM,AEDECOD is not consistent for records with identical AETERM values.,yes,no
+6,CORE,CORE-002037,FICT-RHI-201-102-017,AE,1,AEDECOD; AETERM,AEDECOD is not consistent for records with identical AETERM values.,yes,no
+6,CORE,CORE-002037,FICT-RHI-201-102-018,AE,1,AEDECOD; AETERM,AEDECOD is not consistent for records with identical AETERM values.,yes,no
+6,CORE,CORE-002037,FICT-RHI-201-103-006,AE,1,AEDECOD; AETERM,AEDECOD is not consistent for records with identical AETERM values.,yes,yes
+6,CORE,CORE-002037,FICT-RHI-201-103-007,AE,1,AEDECOD; AETERM,AEDECOD is not consistent for records with identical AETERM values.,yes,yes
+6,CORE,CORE-002037,FICT-RHI-201-103-008,AE,2,AEDECOD; AETERM,AEDECOD is not consistent for records with identical AETERM values.,yes,yes
+6,CORE,CORE-002037,FICT-RHI-201-103-019,AE,3,AEDECOD; AETERM,AEDECOD is not consistent for records with identical AETERM values.,yes,no
+6,CORE,CORE-002037,FICT-RHI-201-103-020,AE,1,AEDECOD; AETERM,AEDECOD is not consistent for records with identical AETERM values.,yes,no
+6,CORE,CORE-002037,FICT-RHI-201-103-021,AE,1,AEDECOD; AETERM,AEDECOD is not consistent for records with identical AETERM values.,yes,no
+7,CORE,CORE-000254,FICT-RHI-201-102-010,DM,,DTHFL; AEOUT; AETERM; AESTDTC,DTHFL is not equal to 'Y' but AEOUT in AE dataset is equal to 'FATAL'.,no,yes
+7,CORE,CORE-000544,FICT-RHI-201-101-008,AE,1,DOMAIN; POOLID,"AESEQ must be a unique number per USUBJID per domain, or a unique number per POOLID per domain, including when the domain is split into multiple files.",yes,yes
+7,CORE,CORE-000699,FICT-RHI-201-101-001,VS,SCREENING/PULSE,VSTESTCD; VSCAT; VSSCAT; VSSPEC; VSMETHOD; VSSTAT,"Standard unit (VSSTRESU) is not consistent within the same assessment (VSTESTCD, VSCAT, VSSCAT, VSSPEC, VSMETHOD).",no,yes
+7,CORE,CORE-002037,FICT-RHI-201-101-001,AE,1,AEDECOD; AETERM,AEDECOD is not consistent for records with identical AETERM values.,yes,yes
+7,CORE,CORE-002037,FICT-RHI-201-101-005,AE,1,AEDECOD; AETERM,AEDECOD is not consistent for records with identical AETERM values.,yes,yes
+7,CORE,CORE-002037,FICT-RHI-201-101-010,AE,1,AEDECOD; AETERM,AEDECOD is not consistent for records with identical AETERM values.,yes,no
+7,CORE,CORE-002037,FICT-RHI-201-101-011,AE,1,AEDECOD; AETERM,AEDECOD is not consistent for records with identical AETERM values.,yes,no
+7,CORE,CORE-002037,FICT-RHI-201-101-019,AE,1,AEDECOD; AETERM,AEDECOD is not consistent for records with identical AETERM values.,yes,no
+7,CORE,CORE-002037,FICT-RHI-201-101-022,AE,1,AEDECOD; AETERM,AEDECOD is not consistent for records with identical AETERM values.,yes,no
+7,CORE,CORE-002037,FICT-RHI-201-102-002,AE,1,AEDECOD; AETERM,AEDECOD is not consistent for records with identical AETERM values.,yes,yes
+7,CORE,CORE-002037,FICT-RHI-201-102-005,AE,1,AEDECOD; AETERM,AEDECOD is not consistent for records with identical AETERM values.,yes,no
+7,CORE,CORE-002037,FICT-RHI-201-102-007,AE,1,AEDECOD; AETERM,AEDECOD is not consistent for records with identical AETERM values.,yes,yes
+7,CORE,CORE-002037,FICT-RHI-201-102-008,AE,1,AEDECOD; AETERM,AEDECOD is not consistent for records with identical AETERM values.,yes,yes
+7,CORE,CORE-002037,FICT-RHI-201-102-011,AE,1,AEDECOD; AETERM,AEDECOD is not consistent for records with identical AETERM values.,yes,yes
+7,CORE,CORE-002037,FICT-RHI-201-102-012,AE,1,AEDECOD; AETERM,AEDECOD is not consistent for records with identical AETERM values.,yes,no
+7,CORE,CORE-002037,FICT-RHI-201-102-014,AE,1,AEDECOD; AETERM,AEDECOD is not consistent for records with identical AETERM values.,yes,no
+7,CORE,CORE-002037,FICT-RHI-201-102-017,AE,2,AEDECOD; AETERM,AEDECOD is not consistent for records with identical AETERM values.,yes,no
+7,CORE,CORE-002037,FICT-RHI-201-102-021,AE,1,AEDECOD; AETERM,AEDECOD is not consistent for records with identical AETERM values.,yes,no
+7,CORE,CORE-002037,FICT-RHI-201-103-001,AE,2,AEDECOD; AETERM,AEDECOD is not consistent for records with identical AETERM values.,yes,yes
+7,CORE,CORE-002037,FICT-RHI-201-103-003,AE,1,AEDECOD; AETERM,AEDECOD is not consistent for records with identical AETERM values.,yes,yes
+7,CORE,CORE-002037,FICT-RHI-201-103-006,AE,2,AEDECOD; AETERM,AEDECOD is not consistent for records with identical AETERM values.,yes,yes
+7,CORE,CORE-002037,FICT-RHI-201-103-013,AE,1,AEDECOD; AETERM,AEDECOD is not consistent for records with identical AETERM values.,yes,no
+7,CORE,CORE-002037,FICT-RHI-201-103-018,AE,2,AEDECOD; AETERM,AEDECOD is not consistent for records with identical AETERM values.,yes,no
+8,CORE,CORE-000254,FICT-RHI-201-102-011,DM,,DTHFL; AEOUT; AETERM; AESTDTC,DTHFL is not equal to 'Y' but AEOUT in AE dataset is equal to 'FATAL'.,no,yes
+8,CORE,CORE-000544,FICT-RHI-201-101-006,AE,1,DOMAIN; POOLID,"AESEQ must be a unique number per USUBJID per domain, or a unique number per POOLID per domain, including when the domain is split into multiple files.",yes,yes
+8,CORE,CORE-000699,FICT-RHI-201-101-001,VS,SCREENING/PULSE,VSTESTCD; VSCAT; VSSCAT; VSSPEC; VSMETHOD; VSSTAT,"Standard unit (VSSTRESU) is not consistent within the same assessment (VSTESTCD, VSCAT, VSSCAT, VSSPEC, VSMETHOD).",no,yes
+8,CORE,CORE-002037,FICT-RHI-201-101-001,AE,2,AEDECOD; AETERM,AEDECOD is not consistent for records with identical AETERM values.,yes,yes
+8,CORE,CORE-002037,FICT-RHI-201-101-003,AE,2,AEDECOD; AETERM,AEDECOD is not consistent for records with identical AETERM values.,yes,yes
+8,CORE,CORE-002037,FICT-RHI-201-101-006,AE,1,AEDECOD; AETERM,AEDECOD is not consistent for records with identical AETERM values.,yes,yes
+8,CORE,CORE-002037,FICT-RHI-201-101-007,AE,1,AEDECOD; AETERM,AEDECOD is not consistent for records with identical AETERM values.,yes,yes
+8,CORE,CORE-002037,FICT-RHI-201-101-009,AE,1,AEDECOD; AETERM,AEDECOD is not consistent for records with identical AETERM values.,yes,yes
+8,CORE,CORE-002037,FICT-RHI-201-101-013,AE,1,AEDECOD; AETERM,AEDECOD is not consistent for records with identical AETERM values.,yes,no
+8,CORE,CORE-002037,FICT-RHI-201-101-019,AE,1,AEDECOD; AETERM,AEDECOD is not consistent for records with identical AETERM values.,yes,no
+8,CORE,CORE-002037,FICT-RHI-201-101-022,AE,1,AEDECOD; AETERM,AEDECOD is not consistent for records with identical AETERM values.,yes,no
+8,CORE,CORE-002037,FICT-RHI-201-102-001,AE,1,AEDECOD; AETERM,AEDECOD is not consistent for records with identical AETERM values.,yes,yes
+8,CORE,CORE-002037,FICT-RHI-201-102-005,AE,1,AEDECOD; AETERM,AEDECOD is not consistent for records with identical AETERM values.,yes,yes
+8,CORE,CORE-002037,FICT-RHI-201-102-006,AE,2,AEDECOD; AETERM,AEDECOD is not consistent for records with identical AETERM values.,yes,yes
+8,CORE,CORE-002037,FICT-RHI-201-102-008,AE,1,AEDECOD; AETERM,AEDECOD is not consistent for records with identical AETERM values.,yes,no
+8,CORE,CORE-002037,FICT-RHI-201-102-012,AE,2,AEDECOD; AETERM,AEDECOD is not consistent for records with identical AETERM values.,yes,yes
+8,CORE,CORE-002037,FICT-RHI-201-102-014,AE,1,AEDECOD; AETERM,AEDECOD is not consistent for records with identical AETERM values.,yes,no
+8,CORE,CORE-002037,FICT-RHI-201-102-016,AE,2,AEDECOD; AETERM,AEDECOD is not consistent for records with identical AETERM values.,yes,no
+8,CORE,CORE-002037,FICT-RHI-201-102-017,AE,2,AEDECOD; AETERM,AEDECOD is not consistent for records with identical AETERM values.,yes,no
+8,CORE,CORE-002037,FICT-RHI-201-102-021,AE,3,AEDECOD; AETERM,AEDECOD is not consistent for records with identical AETERM values.,yes,no
+8,CORE,CORE-002037,FICT-RHI-201-103-003,AE,1,AEDECOD; AETERM,AEDECOD is not consistent for records with identical AETERM values.,yes,yes
+8,CORE,CORE-002037,FICT-RHI-201-103-009,AE,1,AEDECOD; AETERM,AEDECOD is not consistent for records with identical AETERM values.,yes,yes
+8,CORE,CORE-002037,FICT-RHI-201-103-019,AE,2,AEDECOD; AETERM,AEDECOD is not consistent for records with identical AETERM values.,yes,no
+9,CORE,CORE-000254,FICT-RHI-201-102-010,DM,,DTHFL; AEOUT; AETERM; AESTDTC,DTHFL is not equal to 'Y' but AEOUT in AE dataset is equal to 'FATAL'.,no,yes
+9,CORE,CORE-000544,FICT-RHI-201-101-010,AE,1,DOMAIN; POOLID,"AESEQ must be a unique number per USUBJID per domain, or a unique number per POOLID per domain, including when the domain is split into multiple files.",yes,yes
+9,CORE,CORE-000699,FICT-RHI-201-101-001,VS,SCREENING/PULSE,VSTESTCD; VSCAT; VSSCAT; VSSPEC; VSMETHOD; VSSTAT,"Standard unit (VSSTRESU) is not consistent within the same assessment (VSTESTCD, VSCAT, VSSCAT, VSSPEC, VSMETHOD).",no,yes
+9,CORE,CORE-002037,FICT-RHI-201-101-001,AE,1,AEDECOD; AETERM,AEDECOD is not consistent for records with identical AETERM values.,yes,yes
+9,CORE,CORE-002037,FICT-RHI-201-101-010,AE,2,AEDECOD; AETERM,AEDECOD is not consistent for records with identical AETERM values.,yes,yes
+9,CORE,CORE-002037,FICT-RHI-201-101-016,AE,2,AEDECOD; AETERM,AEDECOD is not consistent for records with identical AETERM values.,yes,no
+9,CORE,CORE-002037,FICT-RHI-201-101-020,AE,1,AEDECOD; AETERM,AEDECOD is not consistent for records with identical AETERM values.,yes,no
+9,CORE,CORE-002037,FICT-RHI-201-102-002,AE,1,AEDECOD; AETERM,AEDECOD is not consistent for records with identical AETERM values.,yes,yes
+9,CORE,CORE-002037,FICT-RHI-201-102-004,AE,2,AEDECOD; AETERM,AEDECOD is not consistent for records with identical AETERM values.,yes,yes
+9,CORE,CORE-002037,FICT-RHI-201-102-006,AE,2,AEDECOD; AETERM,AEDECOD is not consistent for records with identical AETERM values.,yes,yes
+9,CORE,CORE-002037,FICT-RHI-201-102-010,AE,1,AEDECOD; AETERM,AEDECOD is not consistent for records with identical AETERM values.,yes,yes
+9,CORE,CORE-002037,FICT-RHI-201-102-011,AE,1,AEDECOD; AETERM,AEDECOD is not consistent for records with identical AETERM values.,yes,yes
+9,CORE,CORE-002037,FICT-RHI-201-102-014,AE,2,AEDECOD; AETERM,AEDECOD is not consistent for records with identical AETERM values.,yes,no
+9,CORE,CORE-002037,FICT-RHI-201-102-015,AE,1,AEDECOD; AETERM,AEDECOD is not consistent for records with identical AETERM values.,yes,no
+9,CORE,CORE-002037,FICT-RHI-201-102-016,AE,2,AEDECOD; AETERM,AEDECOD is not consistent for records with identical AETERM values.,yes,no
+9,CORE,CORE-002037,FICT-RHI-201-102-018,AE,1,AEDECOD; AETERM,AEDECOD is not consistent for records with identical AETERM values.,yes,no
+9,CORE,CORE-002037,FICT-RHI-201-103-001,AE,1,AEDECOD; AETERM,AEDECOD is not consistent for records with identical AETERM values.,yes,yes
+9,CORE,CORE-002037,FICT-RHI-201-103-003,AE,1,AEDECOD; AETERM,AEDECOD is not consistent for records with identical AETERM values.,yes,no
+9,CORE,CORE-002037,FICT-RHI-201-103-004,AE,1,AEDECOD; AETERM,AEDECOD is not consistent for records with identical AETERM values.,yes,yes
+9,CORE,CORE-002037,FICT-RHI-201-103-007,AE,2,AEDECOD; AETERM,AEDECOD is not consistent for records with identical AETERM values.,yes,yes
+9,CORE,CORE-002037,FICT-RHI-201-103-008,AE,2,AEDECOD; AETERM,AEDECOD is not consistent for records with identical AETERM values.,yes,yes
+9,CORE,CORE-002037,FICT-RHI-201-103-017,AE,1,AEDECOD; AETERM,AEDECOD is not consistent for records with identical AETERM values.,yes,no
+9,CORE,CORE-002037,FICT-RHI-201-103-021,AE,2,AEDECOD; AETERM,AEDECOD is not consistent for records with identical AETERM values.,yes,no
+10,CORE,CORE-000254,FICT-RHI-201-102-011,DM,,DTHFL; AEOUT; AETERM; AESTDTC,DTHFL is not equal to 'Y' but AEOUT in AE dataset is equal to 'FATAL'.,no,yes
+10,CORE,CORE-000544,FICT-RHI-201-101-011,AE,1,DOMAIN; POOLID,"AESEQ must be a unique number per USUBJID per domain, or a unique number per POOLID per domain, including when the domain is split into multiple files.",yes,yes
+10,CORE,CORE-000699,FICT-RHI-201-101-001,VS,SCREENING/PULSE,VSTESTCD; VSCAT; VSSCAT; VSSPEC; VSMETHOD; VSSTAT,"Standard unit (VSSTRESU) is not consistent within the same assessment (VSTESTCD, VSCAT, VSSCAT, VSSPEC, VSMETHOD).",no,yes
+10,CORE,CORE-002037,FICT-RHI-201-101-003,AE,1,AEDECOD; AETERM,AEDECOD is not consistent for records with identical AETERM values.,yes,yes
+10,CORE,CORE-002037,FICT-RHI-201-101-021,AE,3,AEDECOD; AETERM,AEDECOD is not consistent for records with identical AETERM values.,yes,no
+10,CORE,CORE-002037,FICT-RHI-201-102-003,AE,3,AEDECOD; AETERM,AEDECOD is not consistent for records with identical AETERM values.,yes,yes
+10,CORE,CORE-002037,FICT-RHI-201-102-004,AE,1,AEDECOD; AETERM,AEDECOD is not consistent for records with identical AETERM values.,yes,yes
+10,CORE,CORE-002037,FICT-RHI-201-102-006,AE,1,AEDECOD; AETERM,AEDECOD is not consistent for records with identical AETERM values.,yes,yes
+10,CORE,CORE-002037,FICT-RHI-201-102-007,AE,1,AEDECOD; AETERM,AEDECOD is not consistent for records with identical AETERM values.,yes,no
+10,CORE,CORE-002037,FICT-RHI-201-102-008,AE,2,AEDECOD; AETERM,AEDECOD is not consistent for records with identical AETERM values.,yes,no
+10,CORE,CORE-002037,FICT-RHI-201-102-011,AE,1,AEDECOD; AETERM,AEDECOD is not consistent for records with identical AETERM values.,yes,yes
+10,CORE,CORE-002037,FICT-RHI-201-102-013,AE,1,AEDECOD; AETERM,AEDECOD is not consistent for records with identical AETERM values.,yes,no
+10,CORE,CORE-002037,FICT-RHI-201-102-014,AE,1,AEDECOD; AETERM,AEDECOD is not consistent for records with identical AETERM values.,yes,no
+10,CORE,CORE-002037,FICT-RHI-201-102-015,AE,2,AEDECOD; AETERM,AEDECOD is not consistent for records with identical AETERM values.,yes,no
+10,CORE,CORE-002037,FICT-RHI-201-102-018,AE,1,AEDECOD; AETERM,AEDECOD is not consistent for records with identical AETERM values.,yes,no
+10,CORE,CORE-002037,FICT-RHI-201-103-001,AE,2,AEDECOD; AETERM,AEDECOD is not consistent for records with identical AETERM values.,yes,yes
+10,CORE,CORE-002037,FICT-RHI-201-103-002,AE,2,AEDECOD; AETERM,AEDECOD is not consistent for records with identical AETERM values.,yes,yes
+10,CORE,CORE-002037,FICT-RHI-201-103-004,AE,1,AEDECOD; AETERM,AEDECOD is not consistent for records with identical AETERM values.,yes,yes
+10,CORE,CORE-002037,FICT-RHI-201-103-006,AE,1,AEDECOD; AETERM,AEDECOD is not consistent for records with identical AETERM values.,yes,yes
+10,CORE,CORE-002037,FICT-RHI-201-103-011,AE,1,AEDECOD; AETERM,AEDECOD is not consistent for records with identical AETERM values.,yes,yes
+10,CORE,CORE-002037,FICT-RHI-201-103-013,AE,1,AEDECOD; AETERM,AEDECOD is not consistent for records with identical AETERM values.,yes,no
+10,CORE,CORE-002037,FICT-RHI-201-103-014,AE,2,AEDECOD; AETERM,AEDECOD is not consistent for records with identical AETERM values.,yes,no
+10,CORE,CORE-002037,FICT-RHI-201-103-015,AE,1,AEDECOD; AETERM,AEDECOD is not consistent for records with identical AETERM values.,yes,no
+11,CORE,CORE-000254,FICT-RHI-201-102-010,DM,,DTHFL; AEOUT; AETERM; AESTDTC,DTHFL is not equal to 'Y' but AEOUT in AE dataset is equal to 'FATAL'.,no,yes
+11,CORE,CORE-000544,FICT-RHI-201-101-008,AE,1,DOMAIN; POOLID,"AESEQ must be a unique number per USUBJID per domain, or a unique number per POOLID per domain, including when the domain is split into multiple files.",yes,yes
+11,CORE,CORE-000699,FICT-RHI-201-101-001,VS,SCREENING/PULSE,VSTESTCD; VSCAT; VSSCAT; VSSPEC; VSMETHOD; VSSTAT,"Standard unit (VSSTRESU) is not consistent within the same assessment (VSTESTCD, VSCAT, VSSCAT, VSSPEC, VSMETHOD).",no,yes
+11,CORE,CORE-002037,FICT-RHI-201-101-001,AE,1,AEDECOD; AETERM,AEDECOD is not consistent for records with identical AETERM values.,yes,yes
+11,CORE,CORE-002037,FICT-RHI-201-101-002,AE,2,AEDECOD; AETERM,AEDECOD is not consistent for records with identical AETERM values.,yes,yes
+11,CORE,CORE-002037,FICT-RHI-201-101-005,AE,1,AEDECOD; AETERM,AEDECOD is not consistent for records with identical AETERM values.,yes,yes
+11,CORE,CORE-002037,FICT-RHI-201-101-009,AE,2,AEDECOD; AETERM,AEDECOD is not consistent for records with identical AETERM values.,yes,yes
+11,CORE,CORE-002037,FICT-RHI-201-101-013,AE,1,AEDECOD; AETERM,AEDECOD is not consistent for records with identical AETERM values.,yes,no
+11,CORE,CORE-002037,FICT-RHI-201-101-016,AE,1,AEDECOD; AETERM,AEDECOD is not consistent for records with identical AETERM values.,yes,no
+11,CORE,CORE-002037,FICT-RHI-201-101-022,AE,1,AEDECOD; AETERM,AEDECOD is not consistent for records with identical AETERM values.,yes,no
+11,CORE,CORE-002037,FICT-RHI-201-102-005,AE,1,AEDECOD; AETERM,AEDECOD is not consistent for records with identical AETERM values.,yes,no
+11,CORE,CORE-002037,FICT-RHI-201-102-006,AE,1,AEDECOD; AETERM,AEDECOD is not consistent for records with identical AETERM values.,yes,yes
+11,CORE,CORE-002037,FICT-RHI-201-102-007,AE,1,AEDECOD; AETERM,AEDECOD is not consistent for records with identical AETERM values.,yes,no
+11,CORE,CORE-002037,FICT-RHI-201-102-015,AE,3,AEDECOD; AETERM,AEDECOD is not consistent for records with identical AETERM values.,yes,no
+11,CORE,CORE-002037,FICT-RHI-201-102-020,AE,1,AEDECOD; AETERM,AEDECOD is not consistent for records with identical AETERM values.,yes,no
+11,CORE,CORE-002037,FICT-RHI-201-102-021,AE,2,AEDECOD; AETERM,AEDECOD is not consistent for records with identical AETERM values.,yes,no
+11,CORE,CORE-002037,FICT-RHI-201-103-001,AE,2,AEDECOD; AETERM,AEDECOD is not consistent for records with identical AETERM values.,yes,yes
+11,CORE,CORE-002037,FICT-RHI-201-103-003,AE,1,AEDECOD; AETERM,AEDECOD is not consistent for records with identical AETERM values.,yes,yes
+11,CORE,CORE-002037,FICT-RHI-201-103-005,AE,2,AEDECOD; AETERM,AEDECOD is not consistent for records with identical AETERM values.,yes,yes
+11,CORE,CORE-002037,FICT-RHI-201-103-006,AE,2,AEDECOD; AETERM,AEDECOD is not consistent for records with identical AETERM values.,yes,yes
+11,CORE,CORE-002037,FICT-RHI-201-103-013,AE,1,AEDECOD; AETERM,AEDECOD is not consistent for records with identical AETERM values.,yes,no
+11,CORE,CORE-002037,FICT-RHI-201-103-018,AE,2,AEDECOD; AETERM,AEDECOD is not consistent for records with identical AETERM values.,yes,no
+11,CORE,CORE-002037,FICT-RHI-201-103-019,AE,2,AEDECOD; AETERM,AEDECOD is not consistent for records with identical AETERM values.,yes,no
+12,CORE,CORE-000254,FICT-RHI-201-102-010,DM,,DTHFL; AEOUT; AETERM; AESTDTC,DTHFL is not equal to 'Y' but AEOUT in AE dataset is equal to 'FATAL'.,no,yes
+12,CORE,CORE-000544,FICT-RHI-201-101-007,AE,1,DOMAIN; POOLID,"AESEQ must be a unique number per USUBJID per domain, or a unique number per POOLID per domain, including when the domain is split into multiple files.",yes,yes
+12,CORE,CORE-000699,FICT-RHI-201-101-001,VS,SCREENING/PULSE,VSTESTCD; VSCAT; VSSCAT; VSSPEC; VSMETHOD; VSSTAT,"Standard unit (VSSTRESU) is not consistent within the same assessment (VSTESTCD, VSCAT, VSSCAT, VSSPEC, VSMETHOD).",no,yes
+12,CORE,CORE-002037,FICT-RHI-201-101-001,AE,2,AEDECOD; AETERM,AEDECOD is not consistent for records with identical AETERM values.,yes,yes
+12,CORE,CORE-002037,FICT-RHI-201-101-007,AE,2,AEDECOD; AETERM,AEDECOD is not consistent for records with identical AETERM values.,yes,yes
+12,CORE,CORE-002037,FICT-RHI-201-101-008,AE,3,AEDECOD; AETERM,AEDECOD is not consistent for records with identical AETERM values.,yes,yes
+12,CORE,CORE-002037,FICT-RHI-201-101-012,AE,2,AEDECOD; AETERM,AEDECOD is not consistent for records with identical AETERM values.,yes,no
+12,CORE,CORE-002037,FICT-RHI-201-101-013,AE,1,AEDECOD; AETERM,AEDECOD is not consistent for records with identical AETERM values.,yes,no
+12,CORE,CORE-002037,FICT-RHI-201-101-017,AE,1,AEDECOD; AETERM,AEDECOD is not consistent for records with identical AETERM values.,yes,no
+12,CORE,CORE-002037,FICT-RHI-201-101-022,AE,2,AEDECOD; AETERM,AEDECOD is not consistent for records with identical AETERM values.,yes,no
+12,CORE,CORE-002037,FICT-RHI-201-102-002,AE,2,AEDECOD; AETERM,AEDECOD is not consistent for records with identical AETERM values.,yes,yes
+12,CORE,CORE-002037,FICT-RHI-201-102-007,AE,1,AEDECOD; AETERM,AEDECOD is not consistent for records with identical AETERM values.,yes,no
+12,CORE,CORE-002037,FICT-RHI-201-102-014,AE,1,AEDECOD; AETERM,AEDECOD is not consistent for records with identical AETERM values.,yes,no
+12,CORE,CORE-002037,FICT-RHI-201-102-018,AE,1,AEDECOD; AETERM,AEDECOD is not consistent for records with identical AETERM values.,yes,no
+12,CORE,CORE-002037,FICT-RHI-201-102-019,AE,2,AEDECOD; AETERM,AEDECOD is not consistent for records with identical AETERM values.,yes,yes
+12,CORE,CORE-002037,FICT-RHI-201-102-020,AE,1,AEDECOD; AETERM,AEDECOD is not consistent for records with identical AETERM values.,yes,no
+12,CORE,CORE-002037,FICT-RHI-201-102-021,AE,2,AEDECOD; AETERM,AEDECOD is not consistent for records with identical AETERM values.,yes,no
+12,CORE,CORE-002037,FICT-RHI-201-103-002,AE,1,AEDECOD; AETERM,AEDECOD is not consistent for records with identical AETERM values.,yes,yes
+12,CORE,CORE-002037,FICT-RHI-201-103-003,AE,1,AEDECOD; AETERM,AEDECOD is not consistent for records with identical AETERM values.,yes,yes
+12,CORE,CORE-002037,FICT-RHI-201-103-005,AE,2,AEDECOD; AETERM,AEDECOD is not consistent for records with identical AETERM values.,yes,yes
+12,CORE,CORE-002037,FICT-RHI-201-103-006,AE,1,AEDECOD; AETERM,AEDECOD is not consistent for records with identical AETERM values.,yes,yes
+12,CORE,CORE-002037,FICT-RHI-201-103-011,AE,2,AEDECOD; AETERM,AEDECOD is not consistent for records with identical AETERM values.,yes,yes
+12,CORE,CORE-002037,FICT-RHI-201-103-020,AE,2,AEDECOD; AETERM,AEDECOD is not consistent for records with identical AETERM values.,yes,no
+13,CORE,CORE-000254,FICT-RHI-201-102-010,DM,,DTHFL; AEOUT; AETERM; AESTDTC,DTHFL is not equal to 'Y' but AEOUT in AE dataset is equal to 'FATAL'.,no,yes
+13,CORE,CORE-000544,FICT-RHI-201-101-011,AE,1,DOMAIN; POOLID,"AESEQ must be a unique number per USUBJID per domain, or a unique number per POOLID per domain, including when the domain is split into multiple files.",yes,yes
+13,CORE,CORE-000699,FICT-RHI-201-101-001,VS,SCREENING/PULSE,VSTESTCD; VSCAT; VSSCAT; VSSPEC; VSMETHOD; VSSTAT,"Standard unit (VSSTRESU) is not consistent within the same assessment (VSTESTCD, VSCAT, VSSCAT, VSSPEC, VSMETHOD).",no,yes
+13,CORE,CORE-002037,FICT-RHI-201-101-001,AE,1,AEDECOD; AETERM,AEDECOD is not consistent for records with identical AETERM values.,yes,yes
+13,CORE,CORE-002037,FICT-RHI-201-101-006,AE,1,AEDECOD; AETERM,AEDECOD is not consistent for records with identical AETERM values.,yes,yes
+13,CORE,CORE-002037,FICT-RHI-201-101-010,AE,3,AEDECOD; AETERM,AEDECOD is not consistent for records with identical AETERM values.,yes,yes
+13,CORE,CORE-002037,FICT-RHI-201-101-011,AE,1,AEDECOD; AETERM,AEDECOD is not consistent for records with identical AETERM values.,yes,yes
+13,CORE,CORE-002037,FICT-RHI-201-101-014,AE,1,AEDECOD; AETERM,AEDECOD is not consistent for records with identical AETERM values.,yes,no
+13,CORE,CORE-002037,FICT-RHI-201-101-019,AE,3,AEDECOD; AETERM,AEDECOD is not consistent for records with identical AETERM values.,yes,no
+13,CORE,CORE-002037,FICT-RHI-201-101-021,AE,1,AEDECOD; AETERM,AEDECOD is not consistent for records with identical AETERM values.,yes,no
+13,CORE,CORE-002037,FICT-RHI-201-102-005,AE,2,AEDECOD; AETERM,AEDECOD is not consistent for records with identical AETERM values.,yes,no
+13,CORE,CORE-002037,FICT-RHI-201-102-006,AE,2,AEDECOD; AETERM,AEDECOD is not consistent for records with identical AETERM values.,yes,yes
+13,CORE,CORE-002037,FICT-RHI-201-102-015,AE,3,AEDECOD; AETERM,AEDECOD is not consistent for records with identical AETERM values.,yes,no
+13,CORE,CORE-002037,FICT-RHI-201-102-019,AE,2,AEDECOD; AETERM,AEDECOD is not consistent for records with identical AETERM values.,yes,no
+13,CORE,CORE-002037,FICT-RHI-201-102-020,AE,1,AEDECOD; AETERM,AEDECOD is not consistent for records with identical AETERM values.,yes,no
+13,CORE,CORE-002037,FICT-RHI-201-103-001,AE,1,AEDECOD; AETERM,AEDECOD is not consistent for records with identical AETERM values.,yes,yes
+13,CORE,CORE-002037,FICT-RHI-201-103-003,AE,1,AEDECOD; AETERM,AEDECOD is not consistent for records with identical AETERM values.,yes,yes
+13,CORE,CORE-002037,FICT-RHI-201-103-005,AE,2,AEDECOD; AETERM,AEDECOD is not consistent for records with identical AETERM values.,yes,yes
+13,CORE,CORE-002037,FICT-RHI-201-103-006,AE,2,AEDECOD; AETERM,AEDECOD is not consistent for records with identical AETERM values.,yes,yes
+13,CORE,CORE-002037,FICT-RHI-201-103-015,AE,1,AEDECOD; AETERM,AEDECOD is not consistent for records with identical AETERM values.,yes,no
+13,CORE,CORE-002037,FICT-RHI-201-103-016,AE,1,AEDECOD; AETERM,AEDECOD is not consistent for records with identical AETERM values.,yes,no
+13,CORE,CORE-002037,FICT-RHI-201-103-017,AE,2,AEDECOD; AETERM,AEDECOD is not consistent for records with identical AETERM values.,yes,no
+13,CORE,CORE-002037,FICT-RHI-201-103-018,AE,1,AEDECOD; AETERM,AEDECOD is not consistent for records with identical AETERM values.,yes,no
+14,CORE,CORE-000254,FICT-RHI-201-102-010,DM,,DTHFL; AEOUT; AETERM; AESTDTC,DTHFL is not equal to 'Y' but AEOUT in AE dataset is equal to 'FATAL'.,no,yes
+14,CORE,CORE-000544,FICT-RHI-201-101-009,AE,1,DOMAIN; POOLID,"AESEQ must be a unique number per USUBJID per domain, or a unique number per POOLID per domain, including when the domain is split into multiple files.",yes,yes
+14,CORE,CORE-000699,FICT-RHI-201-101-001,VS,SCREENING/PULSE,VSTESTCD; VSCAT; VSSCAT; VSSPEC; VSMETHOD; VSSTAT,"Standard unit (VSSTRESU) is not consistent within the same assessment (VSTESTCD, VSCAT, VSSCAT, VSSPEC, VSMETHOD).",no,yes
+14,CORE,CORE-002037,FICT-RHI-201-101-002,AE,1,AEDECOD; AETERM,AEDECOD is not consistent for records with identical AETERM values.,yes,yes
+14,CORE,CORE-002037,FICT-RHI-201-101-003,AE,1,AEDECOD; AETERM,AEDECOD is not consistent for records with identical AETERM values.,yes,yes
+14,CORE,CORE-002037,FICT-RHI-201-101-005,AE,1,AEDECOD; AETERM,AEDECOD is not consistent for records with identical AETERM values.,yes,yes
+14,CORE,CORE-002037,FICT-RHI-201-101-013,AE,1,AEDECOD; AETERM,AEDECOD is not consistent for records with identical AETERM values.,yes,no
+14,CORE,CORE-002037,FICT-RHI-201-101-014,AE,1,AEDECOD; AETERM,AEDECOD is not consistent for records with identical AETERM values.,yes,no
+14,CORE,CORE-002037,FICT-RHI-201-101-019,AE,1,AEDECOD; AETERM,AEDECOD is not consistent for records with identical AETERM values.,yes,yes
+14,CORE,CORE-002037,FICT-RHI-201-102-002,AE,2,AEDECOD; AETERM,AEDECOD is not consistent for records with identical AETERM values.,yes,yes
+14,CORE,CORE-002037,FICT-RHI-201-102-004,AE,1,AEDECOD; AETERM,AEDECOD is not consistent for records with identical AETERM values.,yes,yes
+14,CORE,CORE-002037,FICT-RHI-201-102-006,AE,2,AEDECOD; AETERM,AEDECOD is not consistent for records with identical AETERM values.,yes,yes
+14,CORE,CORE-002037,FICT-RHI-201-102-012,AE,3,AEDECOD; AETERM,AEDECOD is not consistent for records with identical AETERM values.,yes,no
+14,CORE,CORE-002037,FICT-RHI-201-102-015,AE,1,AEDECOD; AETERM,AEDECOD is not consistent for records with identical AETERM values.,yes,no
+14,CORE,CORE-002037,FICT-RHI-201-102-018,AE,3,AEDECOD; AETERM,AEDECOD is not consistent for records with identical AETERM values.,yes,no
+14,CORE,CORE-002037,FICT-RHI-201-102-021,AE,2,AEDECOD; AETERM,AEDECOD is not consistent for records with identical AETERM values.,yes,no
+14,CORE,CORE-002037,FICT-RHI-201-103-001,AE,1,AEDECOD; AETERM,AEDECOD is not consistent for records with identical AETERM values.,yes,yes
+14,CORE,CORE-002037,FICT-RHI-201-103-002,AE,2,AEDECOD; AETERM,AEDECOD is not consistent for records with identical AETERM values.,yes,yes
+14,CORE,CORE-002037,FICT-RHI-201-103-003,AE,1,AEDECOD; AETERM,AEDECOD is not consistent for records with identical AETERM values.,yes,yes
+14,CORE,CORE-002037,FICT-RHI-201-103-005,AE,2,AEDECOD; AETERM,AEDECOD is not consistent for records with identical AETERM values.,yes,yes
+14,CORE,CORE-002037,FICT-RHI-201-103-009,AE,2,AEDECOD; AETERM,AEDECOD is not consistent for records with identical AETERM values.,yes,yes
+14,CORE,CORE-002037,FICT-RHI-201-103-016,AE,2,AEDECOD; AETERM,AEDECOD is not consistent for records with identical AETERM values.,yes,no
+14,CORE,CORE-002037,FICT-RHI-201-103-018,AE,3,AEDECOD; AETERM,AEDECOD is not consistent for records with identical AETERM values.,yes,no
+15,CORE,CORE-000254,FICT-RHI-201-102-013,DM,,DTHFL; AEOUT; AETERM; AESTDTC,DTHFL is not equal to 'Y' but AEOUT in AE dataset is equal to 'FATAL'.,no,yes
+15,CORE,CORE-000544,FICT-RHI-201-101-007,AE,1,DOMAIN; POOLID,"AESEQ must be a unique number per USUBJID per domain, or a unique number per POOLID per domain, including when the domain is split into multiple files.",yes,yes
+15,CORE,CORE-000699,FICT-RHI-201-101-001,VS,SCREENING/PULSE,VSTESTCD; VSCAT; VSSCAT; VSSPEC; VSMETHOD; VSSTAT,"Standard unit (VSSTRESU) is not consistent within the same assessment (VSTESTCD, VSCAT, VSSCAT, VSSPEC, VSMETHOD).",no,yes
+15,CORE,CORE-002037,FICT-RHI-201-101-002,AE,1,AEDECOD; AETERM,AEDECOD is not consistent for records with identical AETERM values.,yes,yes
+15,CORE,CORE-002037,FICT-RHI-201-101-006,AE,1,AEDECOD; AETERM,AEDECOD is not consistent for records with identical AETERM values.,yes,yes
+15,CORE,CORE-002037,FICT-RHI-201-101-007,AE,1,AEDECOD; AETERM,AEDECOD is not consistent for records with identical AETERM values.,yes,yes
+15,CORE,CORE-002037,FICT-RHI-201-101-014,AE,2,AEDECOD; AETERM,AEDECOD is not consistent for records with identical AETERM values.,yes,no
+15,CORE,CORE-002037,FICT-RHI-201-101-020,AE,3,AEDECOD; AETERM,AEDECOD is not consistent for records with identical AETERM values.,yes,no
+15,CORE,CORE-002037,FICT-RHI-201-101-021,AE,1,AEDECOD; AETERM,AEDECOD is not consistent for records with identical AETERM values.,yes,no
+15,CORE,CORE-002037,FICT-RHI-201-101-022,AE,1,AEDECOD; AETERM,AEDECOD is not consistent for records with identical AETERM values.,yes,no
+15,CORE,CORE-002037,FICT-RHI-201-102-001,AE,2,AEDECOD; AETERM,AEDECOD is not consistent for records with identical AETERM values.,yes,yes
+15,CORE,CORE-002037,FICT-RHI-201-102-002,AE,2,AEDECOD; AETERM,AEDECOD is not consistent for records with identical AETERM values.,yes,yes
+15,CORE,CORE-002037,FICT-RHI-201-102-006,AE,1,AEDECOD; AETERM,AEDECOD is not consistent for records with identical AETERM values.,yes,yes
+15,CORE,CORE-002037,FICT-RHI-201-102-007,AE,1,AEDECOD; AETERM,AEDECOD is not consistent for records with identical AETERM values.,yes,no
+15,CORE,CORE-002037,FICT-RHI-201-102-008,AE,1,AEDECOD; AETERM,AEDECOD is not consistent for records with identical AETERM values.,yes,no
+15,CORE,CORE-002037,FICT-RHI-201-102-014,AE,2,AEDECOD; AETERM,AEDECOD is not consistent for records with identical AETERM values.,yes,no
+15,CORE,CORE-002037,FICT-RHI-201-103-002,AE,2,AEDECOD; AETERM,AEDECOD is not consistent for records with identical AETERM values.,yes,yes
+15,CORE,CORE-002037,FICT-RHI-201-103-006,AE,3,AEDECOD; AETERM,AEDECOD is not consistent for records with identical AETERM values.,yes,yes
+15,CORE,CORE-002037,FICT-RHI-201-103-013,AE,1,AEDECOD; AETERM,AEDECOD is not consistent for records with identical AETERM values.,yes,no
+15,CORE,CORE-002037,FICT-RHI-201-103-016,AE,2,AEDECOD; AETERM,AEDECOD is not consistent for records with identical AETERM values.,yes,no
+15,CORE,CORE-002037,FICT-RHI-201-103-019,AE,2,AEDECOD; AETERM,AEDECOD is not consistent for records with identical AETERM values.,yes,no
+15,CORE,CORE-002037,FICT-RHI-201-103-021,AE,3,AEDECOD; AETERM,AEDECOD is not consistent for records with identical AETERM values.,yes,no
+15,CORE,CORE-002037,FICT-RHI-201-103-099,AE,1,AEDECOD; AETERM,AEDECOD is not consistent for records with identical AETERM values.,yes,yes
+16,CORE,CORE-000254,FICT-RHI-201-102-010,DM,,DTHFL; AEOUT; AETERM; AESTDTC,DTHFL is not equal to 'Y' but AEOUT in AE dataset is equal to 'FATAL'.,no,yes
+16,CORE,CORE-000544,FICT-RHI-201-101-008,AE,1,DOMAIN; POOLID,"AESEQ must be a unique number per USUBJID per domain, or a unique number per POOLID per domain, including when the domain is split into multiple files.",yes,yes
+16,CORE,CORE-000699,FICT-RHI-201-101-001,VS,SCREENING/PULSE,VSTESTCD; VSCAT; VSSCAT; VSSPEC; VSMETHOD; VSSTAT,"Standard unit (VSSTRESU) is not consistent within the same assessment (VSTESTCD, VSCAT, VSSCAT, VSSPEC, VSMETHOD).",no,yes
+16,CORE,CORE-002037,FICT-RHI-201-101-001,AE,2,AEDECOD; AETERM,AEDECOD is not consistent for records with identical AETERM values.,yes,yes
+16,CORE,CORE-002037,FICT-RHI-201-101-009,AE,3,AEDECOD; AETERM,AEDECOD is not consistent for records with identical AETERM values.,yes,yes
+16,CORE,CORE-002037,FICT-RHI-201-101-014,AE,3,AEDECOD; AETERM,AEDECOD is not consistent for records with identical AETERM values.,yes,no
+16,CORE,CORE-002037,FICT-RHI-201-101-020,AE,1,AEDECOD; AETERM,AEDECOD is not consistent for records with identical AETERM values.,yes,no
+16,CORE,CORE-002037,FICT-RHI-201-101-021,AE,1,AEDECOD; AETERM,AEDECOD is not consistent for records with identical AETERM values.,yes,no
+16,CORE,CORE-002037,FICT-RHI-201-102-001,AE,3,AEDECOD; AETERM,AEDECOD is not consistent for records with identical AETERM values.,yes,yes
+16,CORE,CORE-002037,FICT-RHI-201-102-004,AE,2,AEDECOD; AETERM,AEDECOD is not consistent for records with identical AETERM values.,yes,yes
+16,CORE,CORE-002037,FICT-RHI-201-102-007,AE,1,AEDECOD; AETERM,AEDECOD is not consistent for records with identical AETERM values.,yes,yes
+16,CORE,CORE-002037,FICT-RHI-201-102-012,AE,1,AEDECOD; AETERM,AEDECOD is not consistent for records with identical AETERM values.,yes,no
+16,CORE,CORE-002037,FICT-RHI-201-102-015,AE,2,AEDECOD; AETERM,AEDECOD is not consistent for records with identical AETERM values.,yes,no
+16,CORE,CORE-002037,FICT-RHI-201-102-019,AE,1,AEDECOD; AETERM,AEDECOD is not consistent for records with identical AETERM values.,yes,no
+16,CORE,CORE-002037,FICT-RHI-201-103-001,AE,1,AEDECOD; AETERM,AEDECOD is not consistent for records with identical AETERM values.,yes,yes
+16,CORE,CORE-002037,FICT-RHI-201-103-002,AE,1,AEDECOD; AETERM,AEDECOD is not consistent for records with identical AETERM values.,yes,yes
+16,CORE,CORE-002037,FICT-RHI-201-103-003,AE,1,AEDECOD; AETERM,AEDECOD is not consistent for records with identical AETERM values.,yes,yes
+16,CORE,CORE-002037,FICT-RHI-201-103-007,AE,2,AEDECOD; AETERM,AEDECOD is not consistent for records with identical AETERM values.,yes,yes
+16,CORE,CORE-002037,FICT-RHI-201-103-008,AE,3,AEDECOD; AETERM,AEDECOD is not consistent for records with identical AETERM values.,yes,yes
+16,CORE,CORE-002037,FICT-RHI-201-103-014,AE,1,AEDECOD; AETERM,AEDECOD is not consistent for records with identical AETERM values.,yes,no
+16,CORE,CORE-002037,FICT-RHI-201-103-017,AE,1,AEDECOD; AETERM,AEDECOD is not consistent for records with identical AETERM values.,yes,no
+16,CORE,CORE-002037,FICT-RHI-201-103-019,AE,1,AEDECOD; AETERM,AEDECOD is not consistent for records with identical AETERM values.,yes,no
+16,CORE,CORE-002037,FICT-RHI-201-103-020,AE,2,AEDECOD; AETERM,AEDECOD is not consistent for records with identical AETERM values.,yes,no
+17,CORE,CORE-000254,FICT-RHI-201-102-011,DM,,DTHFL; AEOUT; AETERM; AESTDTC,DTHFL is not equal to 'Y' but AEOUT in AE dataset is equal to 'FATAL'.,no,yes
+17,CORE,CORE-000544,FICT-RHI-201-101-007,AE,1,DOMAIN; POOLID,"AESEQ must be a unique number per USUBJID per domain, or a unique number per POOLID per domain, including when the domain is split into multiple files.",yes,yes
+17,CORE,CORE-000699,FICT-RHI-201-101-001,VS,SCREENING/PULSE,VSTESTCD; VSCAT; VSSCAT; VSSPEC; VSMETHOD; VSSTAT,"Standard unit (VSSTRESU) is not consistent within the same assessment (VSTESTCD, VSCAT, VSSCAT, VSSPEC, VSMETHOD).",no,yes
+17,CORE,CORE-002037,FICT-RHI-201-101-001,AE,1,AEDECOD; AETERM,AEDECOD is not consistent for records with identical AETERM values.,yes,yes
+17,CORE,CORE-002037,FICT-RHI-201-101-005,AE,2,AEDECOD; AETERM,AEDECOD is not consistent for records with identical AETERM values.,yes,yes
+17,CORE,CORE-002037,FICT-RHI-201-101-009,AE,1,AEDECOD; AETERM,AEDECOD is not consistent for records with identical AETERM values.,yes,yes
+17,CORE,CORE-002037,FICT-RHI-201-101-012,AE,1,AEDECOD; AETERM,AEDECOD is not consistent for records with identical AETERM values.,yes,no
+17,CORE,CORE-002037,FICT-RHI-201-102-004,AE,2,AEDECOD; AETERM,AEDECOD is not consistent for records with identical AETERM values.,yes,yes
+17,CORE,CORE-002037,FICT-RHI-201-102-006,AE,1,AEDECOD; AETERM,AEDECOD is not consistent for records with identical AETERM values.,yes,yes
+17,CORE,CORE-002037,FICT-RHI-201-102-013,AE,1,AEDECOD; AETERM,AEDECOD is not consistent for records with identical AETERM values.,yes,no
+17,CORE,CORE-002037,FICT-RHI-201-102-014,AE,1,AEDECOD; AETERM,AEDECOD is not consistent for records with identical AETERM values.,yes,no
+17,CORE,CORE-002037,FICT-RHI-201-102-015,AE,3,AEDECOD; AETERM,AEDECOD is not consistent for records with identical AETERM values.,yes,no
+17,CORE,CORE-002037,FICT-RHI-201-102-016,AE,1,AEDECOD; AETERM,AEDECOD is not consistent for records with identical AETERM values.,yes,no
+17,CORE,CORE-002037,FICT-RHI-201-102-019,AE,1,AEDECOD; AETERM,AEDECOD is not consistent for records with identical AETERM values.,yes,no
+17,CORE,CORE-002037,FICT-RHI-201-102-021,AE,1,AEDECOD; AETERM,AEDECOD is not consistent for records with identical AETERM values.,yes,no
+17,CORE,CORE-002037,FICT-RHI-201-103-002,AE,2,AEDECOD; AETERM,AEDECOD is not consistent for records with identical AETERM values.,yes,yes
+17,CORE,CORE-002037,FICT-RHI-201-103-003,AE,1,AEDECOD; AETERM,AEDECOD is not consistent for records with identical AETERM values.,yes,yes
+17,CORE,CORE-002037,FICT-RHI-201-103-006,AE,2,AEDECOD; AETERM,AEDECOD is not consistent for records with identical AETERM values.,yes,yes
+17,CORE,CORE-002037,FICT-RHI-201-103-009,AE,2,AEDECOD; AETERM,AEDECOD is not consistent for records with identical AETERM values.,yes,yes
+17,CORE,CORE-002037,FICT-RHI-201-103-011,AE,1,AEDECOD; AETERM,AEDECOD is not consistent for records with identical AETERM values.,yes,yes
+17,CORE,CORE-002037,FICT-RHI-201-103-016,AE,1,AEDECOD; AETERM,AEDECOD is not consistent for records with identical AETERM values.,yes,no
+17,CORE,CORE-002037,FICT-RHI-201-103-018,AE,2,AEDECOD; AETERM,AEDECOD is not consistent for records with identical AETERM values.,yes,no
+17,CORE,CORE-002037,FICT-RHI-201-103-021,AE,2,AEDECOD; AETERM,AEDECOD is not consistent for records with identical AETERM values.,yes,no
+18,CORE,CORE-000254,FICT-RHI-201-102-011,DM,,DTHFL; AEOUT; AETERM; AESTDTC,DTHFL is not equal to 'Y' but AEOUT in AE dataset is equal to 'FATAL'.,no,yes
+18,CORE,CORE-000544,FICT-RHI-201-101-011,AE,1,DOMAIN; POOLID,"AESEQ must be a unique number per USUBJID per domain, or a unique number per POOLID per domain, including when the domain is split into multiple files.",yes,yes
+18,CORE,CORE-000699,FICT-RHI-201-101-001,VS,SCREENING/PULSE,VSTESTCD; VSCAT; VSSCAT; VSSPEC; VSMETHOD; VSSTAT,"Standard unit (VSSTRESU) is not consistent within the same assessment (VSTESTCD, VSCAT, VSSCAT, VSSPEC, VSMETHOD).",no,yes
+18,CORE,CORE-002037,FICT-RHI-201-101-011,AE,1,AEDECOD; AETERM,AEDECOD is not consistent for records with identical AETERM values.,yes,yes
+18,CORE,CORE-002037,FICT-RHI-201-101-012,AE,2,AEDECOD; AETERM,AEDECOD is not consistent for records with identical AETERM values.,yes,no
+18,CORE,CORE-002037,FICT-RHI-201-101-013,AE,2,AEDECOD; AETERM,AEDECOD is not consistent for records with identical AETERM values.,yes,no
+18,CORE,CORE-002037,FICT-RHI-201-101-016,AE,2,AEDECOD; AETERM,AEDECOD is not consistent for records with identical AETERM values.,yes,no
+18,CORE,CORE-002037,FICT-RHI-201-101-019,AE,3,AEDECOD; AETERM,AEDECOD is not consistent for records with identical AETERM values.,yes,no
+18,CORE,CORE-002037,FICT-RHI-201-101-020,AE,1,AEDECOD; AETERM,AEDECOD is not consistent for records with identical AETERM values.,yes,no
+18,CORE,CORE-002037,FICT-RHI-201-101-021,AE,1,AEDECOD; AETERM,AEDECOD is not consistent for records with identical AETERM values.,yes,no
+18,CORE,CORE-002037,FICT-RHI-201-102-005,AE,1,AEDECOD; AETERM,AEDECOD is not consistent for records with identical AETERM values.,yes,no
+18,CORE,CORE-002037,FICT-RHI-201-102-013,AE,1,AEDECOD; AETERM,AEDECOD is not consistent for records with identical AETERM values.,yes,no
+18,CORE,CORE-002037,FICT-RHI-201-102-014,AE,1,AEDECOD; AETERM,AEDECOD is not consistent for records with identical AETERM values.,yes,no
+18,CORE,CORE-002037,FICT-RHI-201-102-015,AE,2,AEDECOD; AETERM,AEDECOD is not consistent for records with identical AETERM values.,yes,no
+18,CORE,CORE-002037,FICT-RHI-201-102-019,AE,1,AEDECOD; AETERM,AEDECOD is not consistent for records with identical AETERM values.,yes,no
+18,CORE,CORE-002037,FICT-RHI-201-102-020,AE,1,AEDECOD; AETERM,AEDECOD is not consistent for records with identical AETERM values.,yes,no
+18,CORE,CORE-002037,FICT-RHI-201-102-021,AE,1,AEDECOD; AETERM,AEDECOD is not consistent for records with identical AETERM values.,yes,no
+18,CORE,CORE-002037,FICT-RHI-201-103-003,AE,1,AEDECOD; AETERM,AEDECOD is not consistent for records with identical AETERM values.,yes,no
+18,CORE,CORE-002037,FICT-RHI-201-103-004,AE,1,AEDECOD; AETERM,AEDECOD is not consistent for records with identical AETERM values.,yes,yes
+18,CORE,CORE-002037,FICT-RHI-201-103-006,AE,1,AEDECOD; AETERM,AEDECOD is not consistent for records with identical AETERM values.,yes,yes
+18,CORE,CORE-002037,FICT-RHI-201-103-007,AE,1,AEDECOD; AETERM,AEDECOD is not consistent for records with identical AETERM values.,yes,yes
+18,CORE,CORE-002037,FICT-RHI-201-103-020,AE,2,AEDECOD; AETERM,AEDECOD is not consistent for records with identical AETERM values.,yes,no
+18,CORE,CORE-002037,FICT-RHI-201-103-021,AE,1,AEDECOD; AETERM,AEDECOD is not consistent for records with identical AETERM values.,yes,no
+19,CORE,CORE-000254,FICT-RHI-201-102-010,DM,,DTHFL; AEOUT; AETERM; AESTDTC,DTHFL is not equal to 'Y' but AEOUT in AE dataset is equal to 'FATAL'.,no,yes
+19,CORE,CORE-000544,FICT-RHI-201-101-008,AE,1,DOMAIN; POOLID,"AESEQ must be a unique number per USUBJID per domain, or a unique number per POOLID per domain, including when the domain is split into multiple files.",yes,yes
+19,CORE,CORE-000699,FICT-RHI-201-101-001,VS,SCREENING/PULSE,VSTESTCD; VSCAT; VSSCAT; VSSPEC; VSMETHOD; VSSTAT,"Standard unit (VSSTRESU) is not consistent within the same assessment (VSTESTCD, VSCAT, VSSCAT, VSSPEC, VSMETHOD).",no,yes
+19,CORE,CORE-002037,FICT-RHI-201-101-003,AE,1,AEDECOD; AETERM,AEDECOD is not consistent for records with identical AETERM values.,yes,yes
+19,CORE,CORE-002037,FICT-RHI-201-101-006,AE,2,AEDECOD; AETERM,AEDECOD is not consistent for records with identical AETERM values.,yes,yes
+19,CORE,CORE-002037,FICT-RHI-201-101-007,AE,1,AEDECOD; AETERM,AEDECOD is not consistent for records with identical AETERM values.,yes,yes
+19,CORE,CORE-002037,FICT-RHI-201-101-008,AE,2,AEDECOD; AETERM,AEDECOD is not consistent for records with identical AETERM values.,yes,yes
+19,CORE,CORE-002037,FICT-RHI-201-101-009,AE,1,AEDECOD; AETERM,AEDECOD is not consistent for records with identical AETERM values.,yes,yes
+19,CORE,CORE-002037,FICT-RHI-201-101-011,AE,2,AEDECOD; AETERM,AEDECOD is not consistent for records with identical AETERM values.,yes,no
+19,CORE,CORE-002037,FICT-RHI-201-101-014,AE,1,AEDECOD; AETERM,AEDECOD is not consistent for records with identical AETERM values.,yes,no
+19,CORE,CORE-002037,FICT-RHI-201-101-017,AE,1,AEDECOD; AETERM,AEDECOD is not consistent for records with identical AETERM values.,yes,no
+19,CORE,CORE-002037,FICT-RHI-201-101-018,AE,1,AEDECOD; AETERM,AEDECOD is not consistent for records with identical AETERM values.,yes,no
+19,CORE,CORE-002037,FICT-RHI-201-102-007,AE,1,AEDECOD; AETERM,AEDECOD is not consistent for records with identical AETERM values.,yes,yes
+19,CORE,CORE-002037,FICT-RHI-201-102-013,AE,1,AEDECOD; AETERM,AEDECOD is not consistent for records with identical AETERM values.,yes,no
+19,CORE,CORE-002037,FICT-RHI-201-102-014,AE,1,AEDECOD; AETERM,AEDECOD is not consistent for records with identical AETERM values.,yes,no
+19,CORE,CORE-002037,FICT-RHI-201-102-019,AE,1,AEDECOD; AETERM,AEDECOD is not consistent for records with identical AETERM values.,yes,no
+19,CORE,CORE-002037,FICT-RHI-201-102-021,AE,1,AEDECOD; AETERM,AEDECOD is not consistent for records with identical AETERM values.,yes,no
+19,CORE,CORE-002037,FICT-RHI-201-103-001,AE,2,AEDECOD; AETERM,AEDECOD is not consistent for records with identical AETERM values.,yes,yes
+19,CORE,CORE-002037,FICT-RHI-201-103-005,AE,1,AEDECOD; AETERM,AEDECOD is not consistent for records with identical AETERM values.,yes,yes
+19,CORE,CORE-002037,FICT-RHI-201-103-006,AE,1,AEDECOD; AETERM,AEDECOD is not consistent for records with identical AETERM values.,yes,yes
+19,CORE,CORE-002037,FICT-RHI-201-103-007,AE,1,AEDECOD; AETERM,AEDECOD is not consistent for records with identical AETERM values.,yes,yes
+19,CORE,CORE-002037,FICT-RHI-201-103-016,AE,1,AEDECOD; AETERM,AEDECOD is not consistent for records with identical AETERM values.,yes,no
+19,CORE,CORE-002037,FICT-RHI-201-103-021,AE,2,AEDECOD; AETERM,AEDECOD is not consistent for records with identical AETERM values.,yes,no
+20,CORE,CORE-000254,FICT-RHI-201-102-010,DM,,DTHFL; AEOUT; AETERM; AESTDTC,DTHFL is not equal to 'Y' but AEOUT in AE dataset is equal to 'FATAL'.,no,yes
+20,CORE,CORE-000544,FICT-RHI-201-101-009,AE,1,DOMAIN; POOLID,"AESEQ must be a unique number per USUBJID per domain, or a unique number per POOLID per domain, including when the domain is split into multiple files.",yes,yes
+20,CORE,CORE-000699,FICT-RHI-201-101-001,VS,SCREENING/PULSE,VSTESTCD; VSCAT; VSSCAT; VSSPEC; VSMETHOD; VSSTAT,"Standard unit (VSSTRESU) is not consistent within the same assessment (VSTESTCD, VSCAT, VSSCAT, VSSPEC, VSMETHOD).",no,yes
+20,CORE,CORE-002037,FICT-RHI-201-101-002,AE,2,AEDECOD; AETERM,AEDECOD is not consistent for records with identical AETERM values.,yes,yes
+20,CORE,CORE-002037,FICT-RHI-201-101-007,AE,1,AEDECOD; AETERM,AEDECOD is not consistent for records with identical AETERM values.,yes,yes
+20,CORE,CORE-002037,FICT-RHI-201-101-009,AE,3,AEDECOD; AETERM,AEDECOD is not consistent for records with identical AETERM values.,yes,yes
+20,CORE,CORE-002037,FICT-RHI-201-101-010,AE,2,AEDECOD; AETERM,AEDECOD is not consistent for records with identical AETERM values.,yes,yes
+20,CORE,CORE-002037,FICT-RHI-201-101-017,AE,1,AEDECOD; AETERM,AEDECOD is not consistent for records with identical AETERM values.,yes,no
+20,CORE,CORE-002037,FICT-RHI-201-102-002,AE,1,AEDECOD; AETERM,AEDECOD is not consistent for records with identical AETERM values.,yes,yes
+20,CORE,CORE-002037,FICT-RHI-201-102-005,AE,1,AEDECOD; AETERM,AEDECOD is not consistent for records with identical AETERM values.,yes,no
+20,CORE,CORE-002037,FICT-RHI-201-102-007,AE,1,AEDECOD; AETERM,AEDECOD is not consistent for records with identical AETERM values.,yes,yes
+20,CORE,CORE-002037,FICT-RHI-201-102-011,AE,1,AEDECOD; AETERM,AEDECOD is not consistent for records with identical AETERM values.,yes,yes
+20,CORE,CORE-002037,FICT-RHI-201-102-012,AE,2,AEDECOD; AETERM,AEDECOD is not consistent for records with identical AETERM values.,yes,no
+20,CORE,CORE-002037,FICT-RHI-201-102-015,AE,2,AEDECOD; AETERM,AEDECOD is not consistent for records with identical AETERM values.,yes,no
+20,CORE,CORE-002037,FICT-RHI-201-103-003,AE,1,AEDECOD; AETERM,AEDECOD is not consistent for records with identical AETERM values.,yes,yes
+20,CORE,CORE-002037,FICT-RHI-201-103-009,AE,3,AEDECOD; AETERM,AEDECOD is not consistent for records with identical AETERM values.,yes,yes
+20,CORE,CORE-002037,FICT-RHI-201-103-013,AE,1,AEDECOD; AETERM,AEDECOD is not consistent for records with identical AETERM values.,yes,no
+20,CORE,CORE-002037,FICT-RHI-201-103-015,AE,1,AEDECOD; AETERM,AEDECOD is not consistent for records with identical AETERM values.,yes,no
+20,CORE,CORE-002037,FICT-RHI-201-103-016,AE,1,AEDECOD; AETERM,AEDECOD is not consistent for records with identical AETERM values.,yes,no
+20,CORE,CORE-002037,FICT-RHI-201-103-017,AE,1,AEDECOD; AETERM,AEDECOD is not consistent for records with identical AETERM values.,yes,no
+20,CORE,CORE-002037,FICT-RHI-201-103-018,AE,2,AEDECOD; AETERM,AEDECOD is not consistent for records with identical AETERM values.,yes,no
+20,CORE,CORE-002037,FICT-RHI-201-103-020,AE,2,AEDECOD; AETERM,AEDECOD is not consistent for records with identical AETERM values.,yes,no
+20,CORE,CORE-002037,FICT-RHI-201-103-021,AE,1,AEDECOD; AETERM,AEDECOD is not consistent for records with identical AETERM values.,yes,no

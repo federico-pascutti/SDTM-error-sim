@@ -61,6 +61,9 @@ triggered reported another record.
 "Strict" and "inclusive" are two ways to credit CORE, explained with every defect and three worked cases in
 [docs/results.md](docs/results.md).
 
+The experiment was also repeated with other seeds. Almost every defect gets the same result whenever it can be injected, and
+[docs/robustness.md](docs/robustness.md) shows the counts and explains the exceptions.
+
 ## How it works
 
 1. Generate a clean raw study (one CSV per CRF form). This is the truth.

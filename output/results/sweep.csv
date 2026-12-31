@@ -1,0 +1,581 @@
+SEED,DEFECT_ID,INJECTED,REASON,LAYER,LAYER_STRICT,MATCH_BASIS,RULES
+1,D01,yes,,1,1,,EC020
+1,D02,yes,,1,1,,EC031
+1,D03,yes,,1,1,,EC001
+1,D04,yes,,1,1,,EC034
+1,D05,yes,,1,1,,EC032
+1,D06,yes,,3,3,,
+1,D07,yes,,1,1,,EC062
+1,D08,yes,,2,2,listed,CORE-002089 (listed)
+1,D19,yes,,3,3,,
+1,D20,yes,,3,3,,
+1,D21,yes,,3,3,,
+1,D22,yes,,3,3,,
+1,D23,yes,,1,1,,EC041
+1,D25,yes,,3,3,,
+1,D26,yes,,1,1,,EC005
+1,D29,yes,,1,1,,EC020
+1,D09,yes,,3,3,,
+1,D10,no,the change leaves the data as they were,,,,
+1,D11,yes,,2,2,listed,CORE-000201 (listed); CORE-000701 (derived)
+1,D12,yes,,2,2,message,CORE-000544 (message)
+1,D13,yes,,3,3,,
+1,D14,yes,,2,2,listed,CORE-000045 (listed); CORE-000046 (listed); CORE-000223 (listed); CORE-000224 (listed)
+1,D15,yes,,3,3,,
+1,D16,yes,,2,2,listed,CORE-000841 (listed)
+1,D17,yes,,2,2,listed,CORE-002037 (listed)
+1,D18,yes,,3,3,,
+1,D24,yes,,3,3,,
+1,D27,yes,,3,3,,
+1,D28,yes,,2,2,listed,CORE-000529 (listed)
+2,D01,yes,,1,1,,EC020
+2,D02,yes,,1,1,,EC031
+2,D03,yes,,1,1,,EC001
+2,D04,yes,,1,1,,EC034
+2,D05,yes,,1,1,,EC032
+2,D06,yes,,3,3,,
+2,D07,yes,,1,1,,EC062
+2,D08,yes,,2,2,listed,CORE-002089 (listed)
+2,D19,yes,,3,3,,
+2,D20,yes,,3,3,,
+2,D21,yes,,3,3,,
+2,D22,yes,,3,3,,
+2,D23,yes,,1,1,,EC041
+2,D25,yes,,3,3,,
+2,D26,yes,,1,1,,EC005
+2,D29,yes,,1,1,,EC020
+2,D09,yes,,3,3,,
+2,D10,yes,,2,3,derived,CORE-000701 (derived)
+2,D11,yes,,2,2,listed,CORE-000201 (listed); CORE-000701 (derived)
+2,D12,yes,,2,2,message,CORE-000544 (message)
+2,D13,yes,,3,3,,
+2,D14,yes,,2,2,listed,CORE-000045 (listed); CORE-000046 (listed); CORE-000223 (listed); CORE-000224 (listed)
+2,D15,yes,,3,3,,
+2,D16,yes,,2,2,listed,CORE-000841 (listed)
+2,D17,yes,,2,2,listed,CORE-002037 (listed)
+2,D18,yes,,3,3,,
+2,D24,yes,,3,3,,
+2,D27,yes,,3,3,,
+2,D28,yes,,2,2,listed,CORE-000529 (listed)
+3,D01,yes,,1,1,,EC020
+3,D02,yes,,1,1,,EC031
+3,D03,yes,,1,1,,EC001
+3,D04,yes,,1,1,,EC034
+3,D05,yes,,1,1,,EC032
+3,D06,yes,,3,3,,
+3,D07,yes,,1,1,,EC062
+3,D08,yes,,2,2,listed,CORE-002089 (listed)
+3,D19,yes,,3,3,,
+3,D20,no,70 cannot be swapped and stay below SYSBP 124,,,,
+3,D21,yes,,3,3,,
+3,D22,yes,,3,3,,
+3,D23,yes,,1,1,,EC041
+3,D25,yes,,3,3,,
+3,D26,yes,,1,1,,EC005
+3,D29,yes,,1,1,,EC020
+3,D09,yes,,3,3,,
+3,D10,yes,,2,3,derived,CORE-000701 (derived)
+3,D11,yes,,2,2,listed,CORE-000201 (listed); CORE-000701 (derived)
+3,D12,yes,,2,2,message,CORE-000544 (message)
+3,D13,yes,,3,3,,
+3,D14,yes,,2,2,listed,CORE-000045 (listed); CORE-000046 (listed); CORE-000223 (listed); CORE-000224 (listed)
+3,D15,yes,,3,3,,
+3,D16,yes,,2,2,listed,CORE-000841 (listed)
+3,D17,yes,,2,2,listed,CORE-002037 (listed)
+3,D18,yes,,3,3,,
+3,D24,yes,,3,3,,
+3,D27,yes,,3,3,,
+3,D28,yes,,2,2,listed,CORE-000529 (listed)
+4,D01,yes,,1,1,,EC020
+4,D02,yes,,1,1,,EC031
+4,D03,yes,,1,1,,EC001
+4,D04,yes,,1,1,,EC034
+4,D05,yes,,1,1,,EC032
+4,D06,yes,,3,3,,
+4,D07,yes,,1,1,,EC062
+4,D08,yes,,2,2,listed,CORE-002089 (listed)
+4,D19,yes,,3,3,,
+4,D20,yes,,3,3,,
+4,D21,yes,,3,3,,
+4,D22,yes,,3,3,,
+4,D23,yes,,1,1,,EC041
+4,D25,yes,,3,3,,
+4,D26,yes,,1,1,,EC005
+4,D29,yes,,1,1,,EC020
+4,D09,yes,,3,3,,
+4,D10,no,the change leaves the data as they were,,,,
+4,D11,yes,,2,2,listed,CORE-000201 (listed); CORE-000701 (derived)
+4,D12,yes,,2,2,message,CORE-000544 (message)
+4,D13,yes,,3,3,,
+4,D14,yes,,2,2,listed,CORE-000045 (listed); CORE-000046 (listed); CORE-000223 (listed); CORE-000224 (listed)
+4,D15,yes,,3,3,,
+4,D16,yes,,3,3,,
+4,D17,yes,,2,2,listed,CORE-002037 (listed)
+4,D18,yes,,3,3,,
+4,D24,yes,,3,3,,
+4,D27,yes,,3,3,,
+4,D28,yes,,2,2,listed,CORE-000529 (listed)
+5,D01,yes,,1,1,,EC020
+5,D02,yes,,1,1,,EC031
+5,D03,yes,,1,1,,EC001
+5,D04,yes,,1,1,,EC034
+5,D05,yes,,1,1,,EC032
+5,D06,yes,,3,3,,
+5,D07,yes,,1,1,,EC062
+5,D08,yes,,2,2,listed,CORE-002089 (listed)
+5,D19,yes,,3,3,,
+5,D20,yes,,3,3,,
+5,D21,yes,,3,3,,
+5,D22,yes,,3,3,,
+5,D23,yes,,1,1,,EC041
+5,D25,yes,,3,3,,
+5,D26,yes,,1,1,,EC005
+5,D29,yes,,1,1,,EC020
+5,D09,yes,,3,3,,
+5,D10,yes,,2,3,derived,CORE-000701 (derived)
+5,D11,yes,,2,2,listed,CORE-000201 (listed); CORE-000701 (derived)
+5,D12,yes,,2,2,message,CORE-000544 (message)
+5,D13,yes,,3,3,,
+5,D14,yes,,2,2,listed,CORE-000045 (listed); CORE-000046 (listed); CORE-000223 (listed); CORE-000224 (listed)
+5,D15,yes,,3,3,,
+5,D16,yes,,2,2,listed,CORE-000841 (listed)
+5,D17,no,no subject matches the target,,,,
+5,D18,yes,,3,3,,
+5,D24,yes,,3,3,,
+5,D27,yes,,3,3,,
+5,D28,yes,,2,2,listed,CORE-000529 (listed)
+6,D01,yes,,1,1,,EC020
+6,D02,yes,,1,1,,EC031
+6,D03,yes,,1,1,,EC001
+6,D04,yes,,1,1,,EC034
+6,D05,yes,,1,1,,EC032
+6,D06,yes,,3,3,,
+6,D07,yes,,1,1,,EC062
+6,D08,yes,,2,2,listed,CORE-002089 (listed)
+6,D19,yes,,3,3,,
+6,D20,yes,,3,3,,
+6,D21,yes,,3,3,,
+6,D22,yes,,3,3,,
+6,D23,yes,,1,1,,EC041
+6,D25,yes,,3,3,,
+6,D26,yes,,1,1,,EC005
+6,D29,yes,,1,1,,EC020
+6,D09,yes,,3,3,,
+6,D10,no,the change leaves the data as they were,,,,
+6,D11,yes,,2,2,listed,CORE-000201 (listed); CORE-000701 (derived)
+6,D12,yes,,2,2,message,CORE-000544 (message)
+6,D13,yes,,3,3,,
+6,D14,yes,,2,2,listed,CORE-000045 (listed); CORE-000046 (listed); CORE-000223 (listed); CORE-000224 (listed)
+6,D15,yes,,3,3,,
+6,D16,yes,,2,2,listed,CORE-000841 (listed)
+6,D17,yes,,2,2,listed,CORE-002037 (listed)
+6,D18,yes,,3,3,,
+6,D24,yes,,3,3,,
+6,D27,yes,,3,3,,
+6,D28,yes,,2,2,listed,CORE-000529 (listed)
+7,D01,yes,,1,1,,EC020
+7,D02,yes,,1,1,,EC031
+7,D03,yes,,1,1,,EC001
+7,D04,yes,,1,1,,EC034
+7,D05,yes,,1,1,,EC032
+7,D06,yes,,3,3,,
+7,D07,yes,,1,1,,EC062
+7,D08,yes,,2,2,listed,CORE-002089 (listed)
+7,D19,yes,,3,3,,
+7,D20,yes,,1,1,,EC020
+7,D21,yes,,3,3,,
+7,D22,yes,,3,3,,
+7,D23,yes,,1,1,,EC041
+7,D25,yes,,3,3,,
+7,D26,yes,,1,1,,EC005
+7,D29,yes,,1,1,,EC020
+7,D09,yes,,3,3,,
+7,D10,yes,,2,3,derived,CORE-000701 (derived)
+7,D11,yes,,2,2,listed,CORE-000201 (listed); CORE-000701 (derived)
+7,D12,yes,,2,2,message,CORE-000544 (message)
+7,D13,yes,,3,3,,
+7,D14,yes,,2,2,listed,CORE-000045 (listed); CORE-000046 (listed); CORE-000223 (listed); CORE-000224 (listed)
+7,D15,yes,,3,3,,
+7,D16,yes,,2,2,listed,CORE-000841 (listed)
+7,D17,yes,,2,2,listed,CORE-002037 (listed)
+7,D18,yes,,3,3,,
+7,D24,yes,,3,3,,
+7,D27,yes,,3,3,,
+7,D28,yes,,2,2,listed,CORE-000529 (listed)
+8,D01,yes,,1,1,,EC020
+8,D02,yes,,1,1,,EC031
+8,D03,yes,,1,1,,EC001
+8,D04,yes,,1,1,,EC034
+8,D05,yes,,1,1,,EC032
+8,D06,yes,,3,3,,
+8,D07,yes,,1,1,,EC062
+8,D08,yes,,2,2,listed,CORE-002089 (listed)
+8,D19,yes,,3,3,,
+8,D20,yes,,3,3,,
+8,D21,yes,,3,3,,
+8,D22,yes,,3,3,,
+8,D23,yes,,1,1,,EC041
+8,D25,yes,,3,3,,
+8,D26,yes,,1,1,,EC005
+8,D29,yes,,1,1,,EC020
+8,D09,yes,,3,3,,
+8,D10,no,the change leaves the data as they were,,,,
+8,D11,yes,,2,2,listed,CORE-000201 (listed); CORE-000701 (derived)
+8,D12,yes,,2,2,message,CORE-000544 (message)
+8,D13,yes,,3,3,,
+8,D14,yes,,2,2,listed,CORE-000045 (listed); CORE-000046 (listed); CORE-000223 (listed); CORE-000224 (listed)
+8,D15,yes,,3,3,,
+8,D16,yes,,3,3,,
+8,D17,yes,,2,2,listed,CORE-002037 (listed)
+8,D18,yes,,3,3,,
+8,D24,yes,,3,3,,
+8,D27,yes,,3,3,,
+8,D28,yes,,2,2,listed,CORE-000529 (listed)
+9,D01,yes,,1,1,,EC020
+9,D02,yes,,1,1,,EC031
+9,D03,yes,,1,1,,EC001
+9,D04,yes,,1,1,,EC034
+9,D05,yes,,1,1,,EC032
+9,D06,yes,,3,3,,
+9,D07,yes,,1,1,,EC062
+9,D08,yes,,2,2,listed,CORE-002089 (listed)
+9,D19,yes,,3,3,,
+9,D20,no,the change leaves the data as they were,,,,
+9,D21,yes,,3,3,,
+9,D22,yes,,3,3,,
+9,D23,yes,,1,1,,EC041
+9,D25,yes,,3,3,,
+9,D26,yes,,1,1,,EC005
+9,D29,yes,,1,1,,EC020
+9,D09,yes,,3,3,,
+9,D10,no,the change leaves the data as they were,,,,
+9,D11,yes,,2,2,listed,CORE-000201 (listed); CORE-000701 (derived)
+9,D12,yes,,2,2,message,CORE-000544 (message)
+9,D13,yes,,3,3,,
+9,D14,yes,,2,2,listed,CORE-000045 (listed); CORE-000046 (listed); CORE-000223 (listed); CORE-000224 (listed)
+9,D15,yes,,3,3,,
+9,D16,yes,,2,2,listed,CORE-000841 (listed)
+9,D17,yes,,2,2,listed,CORE-002037 (listed)
+9,D18,yes,,3,3,,
+9,D24,yes,,3,3,,
+9,D27,yes,,3,3,,
+9,D28,yes,,2,2,listed,CORE-000529 (listed)
+10,D01,yes,,1,1,,EC020
+10,D02,yes,,1,1,,EC031
+10,D03,yes,,1,1,,EC001
+10,D04,yes,,1,1,,EC034
+10,D05,yes,,1,1,,EC032
+10,D06,yes,,3,3,,
+10,D07,yes,,1,1,,EC062
+10,D08,yes,,2,2,listed,CORE-002089 (listed)
+10,D19,yes,,3,3,,
+10,D20,yes,,3,3,,
+10,D21,yes,,3,3,,
+10,D22,yes,,3,3,,
+10,D23,yes,,1,1,,EC041
+10,D25,yes,,3,3,,
+10,D26,yes,,1,1,,EC005
+10,D29,yes,,1,1,,EC020
+10,D09,yes,,3,3,,
+10,D10,no,the change leaves the data as they were,,,,
+10,D11,yes,,2,2,listed,CORE-000201 (listed); CORE-000701 (derived)
+10,D12,yes,,2,2,message,CORE-000544 (message)
+10,D13,yes,,3,3,,
+10,D14,yes,,2,2,listed,CORE-000045 (listed); CORE-000046 (listed); CORE-000223 (listed); CORE-000224 (listed)
+10,D15,yes,,3,3,,
+10,D16,yes,,2,2,listed,CORE-000841 (listed)
+10,D17,yes,,2,2,listed,CORE-002037 (listed)
+10,D18,yes,,3,3,,
+10,D24,yes,,3,3,,
+10,D27,yes,,3,3,,
+10,D28,yes,,2,2,listed,CORE-000529 (listed)
+11,D01,yes,,1,1,,EC020
+11,D02,yes,,1,1,,EC031
+11,D03,yes,,1,1,,EC001
+11,D04,yes,,1,1,,EC034
+11,D05,yes,,1,1,,EC032
+11,D06,yes,,3,3,,
+11,D07,yes,,1,1,,EC062
+11,D08,yes,,2,2,listed,CORE-002089 (listed)
+11,D19,yes,,3,3,,
+11,D20,yes,,3,3,,
+11,D21,yes,,3,3,,
+11,D22,yes,,3,3,,
+11,D23,yes,,1,1,,EC041
+11,D25,yes,,3,3,,
+11,D26,yes,,1,1,,EC005
+11,D29,yes,,1,1,,EC020
+11,D09,yes,,3,3,,
+11,D10,no,the change leaves the data as they were,,,,
+11,D11,yes,,2,2,listed,CORE-000201 (listed); CORE-000701 (derived)
+11,D12,yes,,2,2,message,CORE-000544 (message)
+11,D13,yes,,3,3,,
+11,D14,yes,,2,2,listed,CORE-000045 (listed); CORE-000046 (listed); CORE-000223 (listed); CORE-000224 (listed)
+11,D15,yes,,3,3,,
+11,D16,yes,,2,2,listed,CORE-000841 (listed)
+11,D17,yes,,2,2,listed,CORE-002037 (listed)
+11,D18,yes,,3,3,,
+11,D24,yes,,3,3,,
+11,D27,yes,,3,3,,
+11,D28,yes,,2,2,listed,CORE-000529 (listed)
+12,D01,yes,,1,1,,EC020
+12,D02,yes,,1,1,,EC031
+12,D03,yes,,1,1,,EC001
+12,D04,yes,,1,1,,EC034
+12,D05,yes,,1,1,,EC032
+12,D06,yes,,3,3,,
+12,D07,yes,,1,1,,EC062
+12,D08,yes,,2,2,listed,CORE-002089 (listed)
+12,D19,yes,,3,3,,
+12,D20,yes,,3,3,,
+12,D21,yes,,3,3,,
+12,D22,yes,,3,3,,
+12,D23,yes,,1,1,,EC041
+12,D25,yes,,3,3,,
+12,D26,yes,,1,1,,EC005
+12,D29,yes,,1,1,,EC020
+12,D09,yes,,3,3,,
+12,D10,no,the change leaves the data as they were,,,,
+12,D11,yes,,2,2,listed,CORE-000201 (listed); CORE-000701 (derived)
+12,D12,yes,,2,2,message,CORE-000544 (message)
+12,D13,yes,,3,3,,
+12,D14,yes,,2,2,listed,CORE-000045 (listed); CORE-000046 (listed); CORE-000223 (listed); CORE-000224 (listed)
+12,D15,yes,,3,3,,
+12,D16,yes,,2,2,listed,CORE-000841 (listed)
+12,D17,yes,,2,2,listed,CORE-002037 (listed)
+12,D18,yes,,3,3,,
+12,D24,yes,,3,3,,
+12,D27,yes,,3,3,,
+12,D28,yes,,2,2,listed,CORE-000529 (listed)
+13,D01,yes,,1,1,,EC020
+13,D02,yes,,1,1,,EC031
+13,D03,yes,,1,1,,EC001
+13,D04,yes,,1,1,,EC034
+13,D05,yes,,1,1,,EC032
+13,D06,yes,,3,3,,
+13,D07,yes,,1,1,,EC062
+13,D08,yes,,2,2,listed,CORE-002089 (listed)
+13,D19,yes,,3,3,,
+13,D20,yes,,3,3,,
+13,D21,yes,,3,3,,
+13,D22,yes,,3,3,,
+13,D23,yes,,1,1,,EC041
+13,D25,yes,,3,3,,
+13,D26,yes,,1,1,,EC005
+13,D29,yes,,1,1,,EC020
+13,D09,yes,,3,3,,
+13,D10,no,the change leaves the data as they were,,,,
+13,D11,yes,,2,2,listed,CORE-000201 (listed); CORE-000701 (derived)
+13,D12,yes,,2,2,message,CORE-000544 (message)
+13,D13,yes,,3,3,,
+13,D14,yes,,2,2,listed,CORE-000045 (listed); CORE-000046 (listed); CORE-000223 (listed); CORE-000224 (listed)
+13,D15,yes,,3,3,,
+13,D16,yes,,2,2,listed,CORE-000841 (listed)
+13,D17,yes,,2,2,listed,CORE-002037 (listed)
+13,D18,yes,,3,3,,
+13,D24,yes,,3,3,,
+13,D27,yes,,3,3,,
+13,D28,yes,,2,2,listed,CORE-000529 (listed)
+14,D01,yes,,1,1,,EC020
+14,D02,yes,,1,1,,EC031
+14,D03,yes,,1,1,,EC001
+14,D04,yes,,1,1,,EC034
+14,D05,yes,,1,1,,EC032
+14,D06,yes,,3,3,,
+14,D07,yes,,1,1,,EC062
+14,D08,yes,,2,2,listed,CORE-002089 (listed)
+14,D19,yes,,3,3,,
+14,D20,yes,,3,3,,
+14,D21,yes,,3,3,,
+14,D22,yes,,3,3,,
+14,D23,yes,,1,1,,EC041
+14,D25,yes,,3,3,,
+14,D26,yes,,1,1,,EC005
+14,D29,yes,,1,1,,EC020
+14,D09,yes,,3,3,,
+14,D10,no,the change leaves the data as they were,,,,
+14,D11,yes,,2,2,listed,CORE-000201 (listed); CORE-000701 (derived)
+14,D12,yes,,2,2,message,CORE-000544 (message)
+14,D13,yes,,3,3,,
+14,D14,yes,,2,2,listed,CORE-000045 (listed); CORE-000046 (listed); CORE-000223 (listed); CORE-000224 (listed)
+14,D15,yes,,3,3,,
+14,D16,yes,,2,2,listed,CORE-000841 (listed)
+14,D17,yes,,2,2,listed,CORE-002037 (listed)
+14,D18,yes,,3,3,,
+14,D24,yes,,3,3,,
+14,D27,yes,,3,3,,
+14,D28,yes,,2,2,listed,CORE-000529 (listed)
+15,D01,yes,,1,1,,EC020
+15,D02,yes,,1,1,,EC031
+15,D03,yes,,1,1,,EC001
+15,D04,yes,,1,1,,EC034
+15,D05,yes,,1,1,,EC032
+15,D06,yes,,3,3,,
+15,D07,yes,,1,1,,EC062
+15,D08,yes,,2,2,listed,CORE-002089 (listed)
+15,D19,yes,,3,3,,
+15,D20,yes,,3,3,,
+15,D21,yes,,3,3,,
+15,D22,yes,,3,3,,
+15,D23,yes,,1,1,,EC041
+15,D25,yes,,3,3,,
+15,D26,yes,,1,1,,EC005
+15,D29,yes,,1,1,,EC020
+15,D09,yes,,3,3,,
+15,D10,no,the change leaves the data as they were,,,,
+15,D11,yes,,2,2,listed,CORE-000201 (listed); CORE-000701 (derived)
+15,D12,yes,,2,2,message,CORE-000544 (message)
+15,D13,yes,,3,3,,
+15,D14,yes,,2,2,listed,CORE-000045 (listed); CORE-000046 (listed); CORE-000223 (listed); CORE-000224 (listed)
+15,D15,yes,,3,3,,
+15,D16,yes,,2,2,listed,CORE-000841 (listed)
+15,D17,yes,,2,2,listed,CORE-002037 (listed)
+15,D18,yes,,3,3,,
+15,D24,yes,,3,3,,
+15,D27,yes,,3,3,,
+15,D28,yes,,2,2,listed,CORE-000529 (listed)
+16,D01,yes,,1,1,,EC020
+16,D02,yes,,1,1,,EC031
+16,D03,yes,,1,1,,EC001
+16,D04,yes,,1,1,,EC034
+16,D05,yes,,1,1,,EC032
+16,D06,yes,,3,3,,
+16,D07,yes,,1,1,,EC062
+16,D08,yes,,2,2,listed,CORE-002089 (listed)
+16,D19,yes,,3,3,,
+16,D20,yes,,1,1,,EC020
+16,D21,yes,,3,3,,
+16,D22,yes,,3,3,,
+16,D23,yes,,1,1,,EC041
+16,D25,yes,,3,3,,
+16,D26,yes,,1,1,,EC005
+16,D29,yes,,1,1,,EC020
+16,D09,yes,,3,3,,
+16,D10,yes,,2,3,derived,CORE-000701 (derived)
+16,D11,yes,,2,2,listed,CORE-000201 (listed); CORE-000701 (derived)
+16,D12,yes,,2,2,message,CORE-000544 (message)
+16,D13,yes,,3,3,,
+16,D14,yes,,2,2,listed,CORE-000045 (listed); CORE-000046 (listed); CORE-000223 (listed); CORE-000224 (listed)
+16,D15,yes,,3,3,,
+16,D16,yes,,2,2,listed,CORE-000841 (listed)
+16,D17,yes,,2,2,listed,CORE-002037 (listed)
+16,D18,yes,,3,3,,
+16,D24,yes,,3,3,,
+16,D27,yes,,3,3,,
+16,D28,yes,,2,2,listed,CORE-000529 (listed)
+17,D01,yes,,1,1,,EC020
+17,D02,yes,,1,1,,EC031
+17,D03,yes,,1,1,,EC001
+17,D04,yes,,1,1,,EC034
+17,D05,yes,,1,1,,EC032
+17,D06,yes,,3,3,,
+17,D07,yes,,1,1,,EC062
+17,D08,yes,,2,2,listed,CORE-002089 (listed)
+17,D19,yes,,3,3,,
+17,D20,yes,,3,3,,
+17,D21,yes,,3,3,,
+17,D22,yes,,3,3,,
+17,D23,yes,,1,1,,EC041
+17,D25,yes,,3,3,,
+17,D26,yes,,1,1,,EC005
+17,D29,yes,,1,1,,EC020
+17,D09,yes,,3,3,,
+17,D10,no,the change leaves the data as they were,,,,
+17,D11,yes,,2,2,listed,CORE-000201 (listed); CORE-000701 (derived)
+17,D12,yes,,2,2,message,CORE-000544 (message)
+17,D13,yes,,3,3,,
+17,D14,yes,,2,2,listed,CORE-000045 (listed); CORE-000046 (listed); CORE-000223 (listed); CORE-000224 (listed)
+17,D15,yes,,3,3,,
+17,D16,yes,,2,2,listed,CORE-000841 (listed)
+17,D17,yes,,2,2,listed,CORE-002037 (listed)
+17,D18,yes,,3,3,,
+17,D24,yes,,3,3,,
+17,D27,yes,,3,3,,
+17,D28,yes,,2,2,listed,CORE-000529 (listed)
+18,D01,yes,,1,1,,EC020
+18,D02,yes,,1,1,,EC031
+18,D03,yes,,1,1,,EC001
+18,D04,yes,,1,1,,EC034
+18,D05,yes,,1,1,,EC032
+18,D06,yes,,3,3,,
+18,D07,yes,,1,1,,EC062
+18,D08,yes,,2,2,listed,CORE-002089 (listed)
+18,D19,yes,,3,3,,
+18,D20,no,90 cannot be swapped and stay below SYSBP 119,,,,
+18,D21,yes,,3,3,,
+18,D22,yes,,3,3,,
+18,D23,yes,,1,1,,EC041
+18,D25,yes,,3,3,,
+18,D26,yes,,1,1,,EC005
+18,D29,yes,,1,1,,EC020
+18,D09,yes,,3,3,,
+18,D10,yes,,2,3,derived,CORE-000701 (derived)
+18,D11,yes,,2,2,listed,CORE-000201 (listed); CORE-000701 (derived)
+18,D12,yes,,2,2,message,CORE-000544 (message)
+18,D13,yes,,3,3,,
+18,D14,yes,,2,2,listed,CORE-000045 (listed); CORE-000046 (listed); CORE-000223 (listed); CORE-000224 (listed)
+18,D15,yes,,3,3,,
+18,D16,yes,,2,2,listed,CORE-000841 (listed)
+18,D17,yes,,2,2,listed,CORE-002037 (listed)
+18,D18,yes,,3,3,,
+18,D24,yes,,3,3,,
+18,D27,yes,,3,3,,
+18,D28,yes,,2,2,listed,CORE-000529 (listed)
+19,D01,yes,,1,1,,EC020
+19,D02,yes,,1,1,,EC031
+19,D03,yes,,1,1,,EC001
+19,D04,yes,,1,1,,EC034
+19,D05,yes,,1,1,,EC032
+19,D06,yes,,3,3,,
+19,D07,yes,,1,1,,EC062
+19,D08,yes,,2,2,listed,CORE-002089 (listed)
+19,D19,yes,,3,3,,
+19,D20,no,the change leaves the data as they were,,,,
+19,D21,yes,,3,3,,
+19,D22,yes,,3,3,,
+19,D23,yes,,1,1,,EC041
+19,D25,yes,,3,3,,
+19,D26,yes,,1,1,,EC005
+19,D29,yes,,1,1,,EC020
+19,D09,yes,,3,3,,
+19,D10,yes,,2,3,derived,CORE-000701 (derived)
+19,D11,yes,,2,2,listed,CORE-000201 (listed); CORE-000701 (derived)
+19,D12,yes,,2,2,message,CORE-000544 (message)
+19,D13,yes,,3,3,,
+19,D14,yes,,2,2,listed,CORE-000045 (listed); CORE-000046 (listed); CORE-000223 (listed); CORE-000224 (listed)
+19,D15,yes,,3,3,,
+19,D16,yes,,2,2,listed,CORE-000841 (listed)
+19,D17,yes,,2,2,listed,CORE-002037 (listed)
+19,D18,yes,,3,3,,
+19,D24,yes,,3,3,,
+19,D27,yes,,3,3,,
+19,D28,yes,,2,2,listed,CORE-000529 (listed)
+20,D01,yes,,1,1,,EC020
+20,D02,yes,,1,1,,EC031
+20,D03,yes,,1,1,,EC001
+20,D04,yes,,1,1,,EC034
+20,D05,yes,,1,1,,EC032
+20,D06,yes,,3,3,,
+20,D07,yes,,1,1,,EC062
+20,D08,yes,,2,2,listed,CORE-002089 (listed)
+20,D19,yes,,3,3,,
+20,D20,yes,,3,3,,
+20,D21,yes,,3,3,,
+20,D22,yes,,3,3,,
+20,D23,yes,,1,1,,EC041
+20,D25,yes,,3,3,,
+20,D26,yes,,1,1,,EC005
+20,D29,yes,,1,1,,EC020
+20,D09,yes,,3,3,,
+20,D10,yes,,2,3,derived,CORE-000701 (derived)
+20,D11,yes,,2,2,listed,CORE-000201 (listed); CORE-000701 (derived)
+20,D12,yes,,2,2,message,CORE-000544 (message)
+20,D13,yes,,3,3,,
+20,D14,yes,,2,2,listed,CORE-000045 (listed); CORE-000046 (listed); CORE-000223 (listed); CORE-000224 (listed)
+20,D15,yes,,3,3,,
+20,D16,yes,,2,2,listed,CORE-000841 (listed)
+20,D17,yes,,2,2,listed,CORE-002037 (listed)
+20,D18,yes,,3,3,,
+20,D24,yes,,3,3,,
+20,D27,yes,,3,3,,
+20,D28,yes,,2,2,listed,CORE-000529 (listed)
