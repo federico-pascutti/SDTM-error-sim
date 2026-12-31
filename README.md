@@ -4,12 +4,18 @@ A small, simulated clinical study built to answer one question: **when an error 
 catches it?** The project creates a clean study, seeds it with known errors, runs it through edit checks and CDISC CORE, and measures
 which layer detects each one.
 
+This is the everyday question of a clinical data manager: which checks can be trusted, and where human review is still needed.
+
 Standards and tools: CDISC CDASH, SDTM v2.0 / SDTMIG v3.4, CDISC CORE 1.0.0, XPT v5, Dataset-JSON 1.1, edit checks following SCDM
 principles, Python 3.12.
 
 Everything is fictional: the sponsor, the drug, the sites and the subjects. There are no real patient data.
 
 ## Main result
+
+- **Layer 1:** an edit check on the raw data opens a query to the site.
+- **Layer 2:** CDISC CORE reports a new finding on the SDTM datasets.
+- **Layer 3:** neither, so the error is left for a person to find. Only some of these records appear in a review listing.
 
 <!-- begin:summary -->
 
@@ -32,6 +38,19 @@ Everything is fictional: the sponsor, the drug, the sites and the subjects. Ther
 
 <!-- end:false-positive-totals -->
 
+Each layer sees a different kind of error. Edit checks catch values that break a rule of the protocol or the CRF. CORE catches broken
+structure and inconsistency between records. Most of what reaches layer 3 is plausible: a valid value that is simply wrong. There are
+exceptions. Some invalid values also reached layer 3: no CORE rule that ran checks the terms in D09 and D13, and the rule that D15
+triggered reported another record.
+
+"Strict" and "inclusive" are two ways to credit CORE, explained with every defect and three worked cases in
+[docs/results.md](docs/results.md).
+
+The experiment was also repeated with other seeds. Almost every defect gets the same result whenever it can be injected, and
+[docs/robustness.md](docs/robustness.md) shows the counts and explains the exceptions.
+
+### Errors that no layer shows
+
 These errors reach the final datasets and appear in no review listing.
 
 <!-- begin:not-in-any-listing -->
@@ -48,21 +67,6 @@ These errors reach the final datasets and appear in no review listing.
 | D25 | Wrong bottle dispensed, from the other treatment arm (a real dosing and unblinding risk). | DA | 3 |
 
 <!-- end:not-in-any-listing -->
-
-- **Layer 1:** an edit check on the raw data opens a query to the site.
-- **Layer 2:** CDISC CORE reports a new finding on the SDTM datasets.
-- **Layer 3:** neither, so the error is left for a person to find. Only some of these records appear in a review listing.
-
-Each layer sees a different kind of error. Edit checks catch values that break a rule of the protocol or the CRF. CORE catches broken
-structure and inconsistency between records. Most of what reaches layer 3 is plausible: a valid value that is simply wrong. There are
-exceptions. Some invalid values also reached layer 3: no CORE rule that ran checks the terms in D09 and D13, and the rule that D15
-triggered reported another record.
-
-"Strict" and "inclusive" are two ways to credit CORE, explained with every defect and three worked cases in
-[docs/results.md](docs/results.md).
-
-The experiment was also repeated with other seeds. Almost every defect gets the same result whenever it can be injected, and
-[docs/robustness.md](docs/robustness.md) shows the counts and explains the exceptions.
 
 ## How it works
 
@@ -88,6 +92,9 @@ You need Linux, `make`, [uv](https://docs.astral.sh/uv/) and Python 3.12.
 uv sync
 make test
 ```
+
+On WSL 1, `uv sync` can fail with 'Cannot allocate memory'. Run it again. If a package is then missing (for example
+'No module named yaml'), run `uv sync --reinstall`; this fixed it in a fresh clone.
 
 The full experiment also needs CDISC CORE 1.0.0: download `core-ubuntu-latest.zip` from release v1.0.0 of the
 [CDISC rules engine](https://github.com/cdisc-org/cdisc-rules-engine/releases), and unzip it so that the executable is
@@ -188,5 +195,7 @@ files. The dictionary in `tests/fixtures/` is invented: every term starts with "
 ## Author
 
 Federico Pascutti
+
+Bachelor's degree in Biotechnology and PhD candidate in molecular biology, moving into clinical data management.
 
 https://www.linkedin.com/in/federico-pascutti-8788082a0
