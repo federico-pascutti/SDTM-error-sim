@@ -6,6 +6,8 @@ which layer detects each one.
 
 This is the everyday question of a clinical data manager: which checks can be trusted, and where human review is still needed.
 
+Next step: [SDTM-to-ADaM](https://github.com/federico-pascutti/SDTM-to-ADaM) takes the clean SDTM of this study and builds the ADaM datasets and report tables in R.
+
 Standards and tools: CDISC CDASH, SDTM v2.0 / SDTMIG v3.4, CDISC CORE 1.0.0, XPT v5, Dataset-JSON 1.1, edit checks following SCDM
 principles, Python 3.12.
 
